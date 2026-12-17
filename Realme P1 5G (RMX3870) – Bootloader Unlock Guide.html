@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="hi-Latn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Realme P1 5G (RMX3870) – Bootloader Unlock Guide</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, JetBrains Mono, and Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FAF8F5',
+            stonebg: '#F2EFEA',
+            pure: '#FFFFFF',
+            ink: '#161614',
+            slate: '#575550',
+            hairline: '#DDD8CE',
+            vermilion: '#C43820',
+            warnbg: '#FBF3F1',
+            warnborder: '#E9CEC8',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    html,
+    body {
+      overflow-x: hidden;
+      background-color: #FAF8F5;
+      color: #161614;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html[lang="hi"] body {
+      line-height: 1.78;
+    }
+
+    .scroll-anchor {
+      scroll-margin-top: 76px;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid #161614;
+      outline-offset: 2px;
+    }
+
+    /* Crisp technical checkbox */
+    .tech-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      border: 1.5px solid #161614;
+      border-radius: 2px;
+      background-color: #FFFFFF;
+      display: inline-grid;
+      place-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 3px;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .tech-check::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      transform: scale(0);
+      background-color: #FAF8F5;
+      transition: transform 110ms ease;
+    }
+
+    .tech-check:checked {
+      background-color: #161614;
+      border-color: #161614;
+    }
+
+    .tech-check:checked::before {
+      transform: scale(1);
+    }
+
+    /* Inline code styling */
+    .inline-code {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.875em;
+      background-color: #F2EFEA;
+      border: 1px solid #DDD8CE;
+      padding: 0.08rem 0.35rem;
+      border-radius: 2px;
+      color: #161614;
+      word-break: break-word;
+    }
+
+    /* Sticky rail active state */
+    .rail-link {
+      border-left: 2px solid transparent;
+      transition: border-color 140ms ease, color 140ms ease;
+    }
+
+    .rail-link.is-active {
+      border-left-color: #C43820;
+      color: #161614;
+      font-weight: 600;
+    }
+
+    /* Clean scrollbar for command/URL boxes */
+    .artifact-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: #DDD8CE transparent;
+    }
+
+    /* Step completed visual state */
+    .step-done-btn.is-done {
+      background-color: #161614;
+      color: #FAF8F5;
+      border-color: #161614;
+    }
+  </style>
+</head>
+<body id="top" class="min-h-screen flex flex-col selection:bg-ink selection:text-alabaster">
+
+  <!-- Sticky Minimal Header (Fits 360px+ mobile with zero overflow) -->
+  <header class="sticky top-0 z-40 bg-alabaster/95 backdrop-blur-sm border-b border-hairline">
+    <div class="max-w-[1140px] mx-auto px-3 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-2">
+      <a
+        href="#top"
+        class="font-mono text-[11px] sm:text-[13px] font-medium tracking-[0.05em] text-ink hover:text-vermilion transition-colors whitespace-nowrap shrink-0"
+      >
+        RMX3870 / GUIDE
+      </a>
+
+      <!-- Segmented Language Selector -->
+      <div
+        role="group"
+        aria-label="Language selector"
+        class="inline-flex border border-ink rounded-[2px] overflow-hidden bg-pure shrink-0"
+      >
+        <button
+          type="button"
+          data-lang="orig"
+          aria-pressed="true"
+          class="lang-btn px-2 sm:px-3 py-1 text-[11px] sm:text-xs font-medium bg-ink text-alabaster border-r border-ink transition-colors"
+        >
+          Original
+        </button>
+        <button
+          type="button"
+          data-lang="en"
+          aria-pressed="false"
+          class="lang-btn px-2 sm:px-3 py-1 text-[11px] sm:text-xs font-medium bg-pure text-ink hover:bg-stonebg border-r border-ink transition-colors"
+        >
+          English
+        </button>
+        <button
+          type="button"
+          data-lang="hi"
+          aria-pressed="false"
+          class="lang-btn px-2 sm:px-3 py-1 text-[11px] sm:text-xs font-medium bg-pure text-ink hover:bg-stonebg transition-colors"
+        >
+          हिन्दी
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 w-full max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Editorial Document Header -->
+    <section aria-labelledby="doc-title" class="pt-8 pb-8 sm:pt-12 sm:pb-10 border-b border-hairline">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
+        <div class="lg:col-span-8 min-w-0">
+          <p
+            data-i18n="meta.eyebrow"
+            class="font-mono text-[11px] uppercase tracking-[0.12em] text-slate mb-2.5"
+          >
+            TECHNICAL DOCUMENTATION
+          </p>
+          <h1
+            id="doc-title"
+            data-i18n="meta.title"
+            class="text-2xl sm:text-[32px] lg:text-[36px] font-semibold tracking-[-0.02em] leading-[1.2] text-ink"
+          >
+            Realme P1 5G (RMX3870) – Bootloader Unlock Guide
+          </h1>
+        </div>
+
+        <!-- Metadata & Progress Block -->
+        <div class="lg:col-span-4 min-w-0 border-t border-ink lg:border-t-0">
+          <dl class="divide-y divide-hairline border-b border-hairline text-sm">
+            <div class="py-2 flex items-baseline justify-between gap-4">
+              <dt data-i18n="meta.deviceLabel" class="font-mono text-[11px] uppercase tracking-[0.06em] text-slate">
+                Device
+              </dt>
+              <dd class="font-mono text-xs sm:text-[13px] text-ink text-right">
+                Realme P1 5G (RMX3870)
+              </dd>
+            </div>
+            <div class="py-2 flex items-baseline justify-between gap-4">
+              <dt data-i18n="meta.levelLabel" class="font-mono text-[11px] uppercase tracking-[0.06em] text-slate">
+                Level
+              </dt>
+              <dd data-i18n="meta.levelValue" class="text-[13px] font-medium text-ink text-right">
+                Advanced
+              </dd>
+            </div>
+            <div class="py-2 flex items-baseline justify-between gap-4">
+              <dt data-i18n="meta.stepsLabel" class="font-mono text-[11px] uppercase tracking-[0.06em] text-slate">
+                Steps
+              </dt>
+              <dd data-i18n="meta.stepsValue" class="text-[13px] text-ink text-right">
+                10 Steps
+              </dd>
+            </div>
+            <div class="py-2.5">
+              <div class="flex items-baseline justify-between gap-3 mb-2">
+                <dt data-i18n="meta.progressLabel" class="font-mono text-[11px] uppercase tracking-[0.06em] text-slate">
+                  Progress
+                </dt>
+                <div class="flex items-baseline gap-3">
+                  <dd id="progress-text" class="font-mono text-xs font-medium text-ink">
+                    0 / 10
+                  </dd>
+                  <button
+                    type="button"
+                    data-reset-progress
+                    data-i18n="ui.reset"
+                    class="font-mono text-[11px] uppercase tracking-[0.05em] text-slate hover:text-vermilion underline underline-offset-4 transition-colors"
+                  >
+                    Reset
+                  </button>
+                </div>
+              </div>
+              <div class="w-full h-1.5 bg-stonebg overflow-hidden">
+                <div
+                  id="progress-bar"
+                  class="h-full bg-ink transition-all duration-200"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 00: Important Warning (Static HTML) -->
+    <section id="warning" aria-labelledby="warning-heading" class="scroll-anchor py-7 sm:py-9">
+      <div class="bg-warnbg border-t border-r border-b border-warnborder border-l-[3px] border-l-vermilion p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 pb-3.5 border-b border-warnborder">
+          <div class="flex items-baseline gap-2.5">
+            <span class="font-mono text-xs font-medium text-vermilion">00</span>
+            <h2
+              id="warning-heading"
+              data-i18n="warning.heading"
+              class="text-base sm:text-lg font-semibold tracking-[-0.01em] text-ink"
+            >
+              Important Warning
+            </h2>
+          </div>
+          <p class="font-mono text-xs text-slate">
+            <span id="warning-count">0 / 4</span>
+            <span data-i18n="ui.acknowledged" class="ml-1">acknowledged</span>
+          </p>
+        </div>
+
+        <ul class="divide-y divide-warnborder mt-1">
+          <li class="py-3">
+            <label class="flex items-start gap-3 cursor-pointer select-none">
+              <input type="checkbox" class="tech-check warning-check" data-warn-id="0" />
+              <span data-i18n="warning.w0" class="text-[15px] text-ink">
+                Bootloader unlock karne se phone ka poora data wipe ho jayega.
+              </span>
+            </label>
+          </li>
+          <li class="py-3">
+            <label class="flex items-start gap-3 cursor-pointer select-none">
+              <input type="checkbox" class="tech-check warning-check" data-warn-id="1" />
+              <span data-i18n="warning.w1" class="text-[15px] text-ink">
+                Galat firmware ya partition flash karne se phone brick ho sakta hai.
+              </span>
+            </label>
+          </li>
+          <li class="py-3">
+            <label class="flex items-start gap-3 cursor-pointer select-none">
+              <input type="checkbox" class="tech-check warning-check" data-warn-id="2" />
+              <span data-i18n="warning.w2" class="text-[15px] text-ink">
+                Battery 60% se zyada rakhein.
+              </span>
+            </label>
+          </li>
+          <li class="py-3">
+            <label class="flex items-start gap-3 cursor-pointer select-none">
+              <input type="checkbox" class="tech-check warning-check" data-warn-id="3" />
+              <span data-i18n="warning.w3" class="text-[15px] text-ink">
+                Aage badhne se pehle apne data ka backup lein.
+              </span>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Main Procedure Section -->
+    <section id="procedure" aria-label="Bootloader Unlock Steps" class="scroll-anchor pt-1 pb-16 sm:pb-20">
+
+      <!-- Mobile Collapsible Step Index (Static HTML) -->
+      <div class="lg:hidden mb-6 border border-hairline bg-stonebg rounded-[2px]">
+        <details id="mobile-index-details" class="group">
+          <summary class="px-4 py-3 cursor-pointer flex items-center justify-between list-none select-none">
+            <span data-i18n="nav.stepIndex" class="font-mono text-xs uppercase tracking-[0.08em] font-medium text-ink">
+              Step Index
+            </span>
+            <span class="font-mono text-sm text-slate group-open:hidden">+</span>
+            <span class="font-mono text-sm text-slate hidden group-open:inline">−</span>
+          </summary>
+          <div class="border-t border-hairline bg-pure px-3 py-2">
+            <ul class="divide-y divide-hairline/70 text-sm">
+              <li><a href="#warning" class="mobile-idx-link flex items-baseline justify-between py-2.5 px-1 text-ink hover:text-vermilion"><span class="flex items-baseline gap-2.5 min-w-0"><span class="font-mono text-xs text-slate">00</span><span data-i18n="warning.heading" class="truncate">Important Warning</span></span></a></li>
+              <li><a href="#step-1" class="mobile-idx-link flex items-baseline justify-between py-2.5 px-1 text-ink hover:text-vermilion"><span class="flex items-baseline gap-2.5 min-w-0"><span class="font-mono text-xs text-slate">01</span><span data-i18n="idx.s1" class="truncate">Rollback Firmware</span></span><span data-idx-check="1" class="hidden font-mono text-xs text-ink">[x]</span></a></li>
+              <li><a href="#step-2" class="mobile-idx-link flex items-baseline justify-between py-2.5 px-1 text-ink hover:text-vermilion"><span class="flex items-baseline gap-2.5 min-w-0"><span class="font-mono text-xs text-slate">02</span><span data-i18n="idx.s2" class="truncate">Required Files</span></span><span data-idx-check="2" class="hidden font-mono text-xs text-ink">[x]</span></a></li>
+              <li><a href="#step-3" class="mobile-idx-link flex items-baseline justify-between py-2.5 px-1 text-ink hover:text-vermilion"><span class="flex items-baseline gap-2.5 min-w-0"><span class="font-mono text-xs text-slate">03</span><span data-i18n="idx.s3" class="truncate">Temporary Root</span></span><span data-idx-check="3" class="hidden font-mono text-xs text-ink">[x]</span></a></li>
+              <li><a href="#step-4" class="mobile-idx-link flex items-baseline justify-between py-2.5 px-1 text-ink hover:text-vermilion"><span class="flex items-baseline gap-2.5 min-w-0"><span class="font-mono text-xs text-slate">04</span><span data-i18n="idx.s4" class="truncate">MT Terminal Setup</span></span><span data-idx-check="4" class="hidden font-mono text-xs text-ink">[x]</span></a></li>
+              <li><a href="#step-5" class="mobile-idx-link flex items-baseline justify-between py-2.5 px-1 text-ink hover:text-vermilion"><span class="flex items-baseline gap-2.5 min-w-0"><span class="font-mono text-xs text-slate">05</span><span data-i18n="idx.s5" class="truncate">Verify Root Shell</span></span><span data-idx-check="5" class="hidden font-mono text-xs text-ink">[x]</span></a></li>
+              <li><a href="#step-6" class="mobile-idx-link flex items-baseline justify-between py-2.5 px-1 text-ink hover:text-vermilion"><span class="flex items-baseline gap-2.5 min-w-0"><span class="font-mono text-xs text-slate">06</span><span data-i18n="idx.s6" class="truncate">Patched LK Flash</span></span><span data-idx-check="6" class="hidden font-mono text-xs text-ink">[x]</span></a></li>
+              <li><a href="#step-7" class="mobile-idx-link flex items-baseline justify-between py-2.5 px-1 text-ink hover:text-vermilion"><span class="flex items-baseline gap-2.5 min-w-0"><span class="font-mono text-xs text-slate">07</span><span data-i18n="idx.s7" class="truncate">Sync Storage</span></span><span data-idx-check="7" class="hidden font-mono text-xs text-ink">[x]</span></a></li>
+              <li><a href="#step-8" class="mobile-idx-link flex items-baseline justify-between py-2.5 px-1 text-ink hover:text-vermilion"><span class="flex items-baseline gap-2.5 min-w-0"><span class="font-mono text-xs text-slate">08</span><span data-i18n="idx.s8" class="truncate">Developer Options</span></span><span data-idx-check="8" class="hidden font-mono text-xs text-ink">[x]</span></a></li>
+              <li><a href="#step-9" class="mobile-idx-link flex items-baseline justify-between py-2.5 px-1 text-ink hover:text-vermilion"><span class="flex items-baseline gap-2.5 min-w-0"><span class="font-mono text-xs text-slate">09</span><span data-i18n="idx.s9" class="truncate">Connect (OTG / PC)</span></span><span data-idx-check="9" class="hidden font-mono text-xs text-ink">[x]</span></a></li>
+              <li><a href="#step-10" class="mobile-idx-link flex items-baseline justify-between py-2.5 px-1 text-ink hover:text-vermilion"><span class="flex items-baseline gap-2.5 min-w-0"><span class="font-mono text-xs text-slate">10</span><span data-i18n="idx.s10" class="truncate">Bootloader Unlock</span></span><span data-idx-check="10" class="hidden font-mono text-xs text-ink">[x]</span></a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <!-- 2-Column Desktop Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,740px)] gap-8 lg:gap-12 items-start">
+
+        <!-- Desktop Sticky Sidebar Step Index (Static HTML) -->
+        <aside aria-label="Step Index" class="hidden lg:block sticky top-[76px]">
+          <div class="pb-2.5 mb-2.5 border-b border-hairline flex items-baseline justify-between">
+            <span data-i18n="nav.stepIndex" class="font-mono text-[11px] uppercase tracking-[0.1em] text-slate">
+              Step Index
+            </span>
+            <span id="rail-progress" class="font-mono text-[11px] text-slate">0 / 10</span>
+          </div>
+
+          <nav>
+            <ul class="space-y-0.5 text-[13px]">
+              <li><a href="#warning" data-rail="warning" class="rail-link is-active flex items-baseline justify-between gap-2 pl-3 pr-2 py-1.5 text-ink"><span class="flex items-baseline gap-2.5 min-w-0"><span class="font-mono text-[11px]">00</span><span data-i18n="warning.heading" class="truncate">Important Warning</span></span></a></li>
+              <li><a href="#step-1" data-rail="step-1" class="rail-link flex items-baseline justify-between gap-2 pl-3 pr-2 py-1.5 text-slate hover:text-ink"><span class="flex items-baseline gap-2.5 min-w-0"><span class="font-mono text-[11px]">01</span><span data-i18n="idx.s1" class="truncate">Rollback Firmware</span></span><span data-idx-check="1" class="hidden font-mono text-[11px] text-ink">[x]</span></a></li>
+              <li><a href="#step-2" data-rail="step-2" class="rail-link flex items-baseline justify-between gap-2 pl-3 pr-2 py-1.5 text-slate hover:text-ink"><span class="flex items-baseline gap-2.5 min-w-0"><span class="font-mono text-[11px]">02</span><span data-i18n="idx.s2" class="truncate">Required Files</span></span><span data-idx-check="2" class="hidden font-mono text-[11px] text-ink">[x]</span></a></li>
+              <li><a href="#step-3" data-rail="step-3" class="rail-link flex items-baseline justify-between gap-2 pl-3 pr-2 py-1.5 text-slate hover:text-ink"><span class="flex items-baseline gap-2.5 min-w-0"><span class="font-mono text-[11px]">03</span><span data-i18n="idx.s3" class="truncate">Temporary Root</span></span><span data-idx-check="3" class="hidden font-mono text-[11px] text-ink">[x]</span></a></li>
+              <li><a href="#step-4" data-rail="step-4" class="rail-link flex items-baseline justify-between gap-2 pl-3 pr-2 py-1.5 text-slate hover:text-ink"><span class="flex items-baseline gap-2.5 min-w-0"><span class="font-mono text-[11px]">04</span><span data-i18n="idx.s4" class="truncate">MT Terminal Setup</span></span><span data-idx-check="4" class="hidden font-mono text-[11px] text-ink">[x]</span></a></li>
+              <li><a href="#step-5" data-rail="step-5" class="rail-link flex items-baseline justify-between gap-2 pl-3 pr-2 py-1.5 text-slate hover:text-ink"><span class="flex items-baseline gap-2.5 min-w-0"><span class="font-mono text-[11px]">05</span><span data-i18n="idx.s5" class="truncate">Verify Root Shell</span></span><span data-idx-check="5" class="hidden font-mono text-[11px] text-ink">[x]</span></a></li>
+              <li><a href="#step-6" data-rail="step-6" class="rail-link flex items-baseline justify-between gap-2 pl-3 pr-2 py-1.5 text-slate hover:text-ink"><span class="flex items-baseline gap-2.5 min-w-0"><span class="font-mono text-[11px]">06</span><span data-i18n="idx.s6" class="truncate">Patched LK Flash</span></span><span data-idx-check="6" class="hidden font-mono text-[11px] text-ink">[x]</span></a></li>
+              <li><a href="#step-7" data-rail="step-7" class="rail-link flex items-baseline justify-between gap-2 pl-3 pr-2 py-1.5 text-slate hover:text-ink"><span class="flex items-baseline gap-2.5 min-w-0"><span class="font-mono text-[11px]">07</span><span data-i18n="idx.s7" class="truncate">Sync Storage</span></span><span data-idx-check="7" class="hidden font-mono text-[11px] text-ink">[x]</span></a></li>
+              <li><a href="#step-8" data-rail="step-8" class="rail-link flex items-baseline justify-between gap-2 pl-3 pr-2 py-1.5 text-slate hover:text-ink"><span class="flex items-baseline gap-2.5 min-w-0"><span class="font-mono text-[11px]">08</span><span data-i18n="idx.s8" class="truncate">Developer Options</span></span><span data-idx-check="8" class="hidden font-mono text-[11px] text-ink">[x]</span></a></li>
+              <li><a href="#step-9" data-rail="step-9" class="rail-link flex items-baseline justify-between gap-2 pl-3 pr-2 py-1.5 text-slate hover:text-ink"><span class="flex items-baseline gap-2.5 min-w-0"><span class="font-mono text-[11px]">09</span><span data-i18n="idx.s9" class="truncate">Connect (OTG / PC)</span></span><span data-idx-check="9" class="hidden font-mono text-[11px] text-ink">[x]</span></a></li>
+              <li><a href="#step-10" data-rail="step-10" class="rail-link flex items-baseline justify-between gap-2 pl-3 pr-2 py-1.5 text-slate hover:text-ink"><span class="flex items-baseline gap-2.5 min-w-0"><span class="font-mono text-[11px]">10</span><span data-i18n="idx.s10" class="truncate">Bootloader Unlock</span></span><span data-idx-check="10" class="hidden font-mono text-[11px] text-ink">[x]</span></a></li>
+            </ul>
+          </nav>
+
+          <div class="mt-5 pt-4 border-t border-hairline">
+            <button
+              type="button"
+              data-reset-progress
+              data-i18n="ui.resetProgress"
+              class="font-mono text-[11px] uppercase tracking-[0.06em] text-slate hover:text-vermilion transition-colors"
+            >
+              Reset progress
+            </button>
+          </div>
+        </aside>
+
+        <!-- Main Content Column (All 10 Steps — Static HTML) -->
+        <div class="min-w-0 border-t border-hairline divide-y divide-hairline">
+
+          <!-- STEP 01 -->
+          <article id="step-1" class="scroll-anchor py-7 sm:py-9 grid grid-cols-1 sm:grid-cols-[48px_minmax(0,1fr)] gap-2 sm:gap-5 items-start">
+            <div class="font-mono text-sm sm:text-base font-medium text-slate pt-0.5 select-none">01</div>
+            <div class="min-w-0">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2.5 mb-4">
+                <h2 data-i18n="s1.title" class="text-lg sm:text-[20px] font-semibold tracking-[-0.015em] text-ink">
+                  Rollback Firmware Flash Karein
+                </h2>
+                <button
+                  type="button"
+                  data-step-done="1"
+                  aria-pressed="false"
+                  class="step-done-btn self-start sm:self-auto shrink-0 px-2.5 py-1 border border-hairline bg-alabaster text-slate hover:border-ink hover:text-ink rounded-[2px] font-mono text-[11px] uppercase tracking-[0.05em] transition-colors"
+                >
+                  <span data-i18n="ui.markDone">Mark done</span>
+                </button>
+              </div>
+
+              <p data-i18n="s1.p1" class="text-[15px] text-ink">
+                RMX3870 ke liye rollback firmware download karein:
+              </p>
+
+              <!-- Openable + Copyable Link Artifact -->
+              <div class="my-4 bg-pure border border-hairline rounded-[2px] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div class="min-w-0 flex-1">
+                  <div data-i18n="ui.firmwareDownload" class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-0.5">
+                    Firmware Download
+                  </div>
+                  <div class="overflow-x-auto artifact-scroll pb-0.5">
+                    <a
+                      href="https://download.c.realme.com/flash/Rollbackpack/RMX3870/861_sign_RMX3870_11_C_OTA_1480_all_4fZJSM_00011011.zip"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-mono text-[12px] sm:text-[13px] text-vermilion underline underline-offset-4 hover:text-ink whitespace-nowrap"
+                    >
+                      https://download.c.realme.com/flash/Rollbackpack/RMX3870/861_sign_RMX3870_11_C_OTA_1480_all_4fZJSM_00011011.zip
+                    </a>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <a
+                    href="https://download.c.realme.com/flash/Rollbackpack/RMX3870/861_sign_RMX3870_11_C_OTA_1480_all_4fZJSM_00011011.zip"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-i18n="ui.openLink"
+                    class="px-2.5 py-1 border border-hairline rounded-[2px] font-mono text-[11px] uppercase tracking-[0.04em] text-ink hover:border-ink transition-colors"
+                  >
+                    Open link
+                  </a>
+                  <button
+                    type="button"
+                    data-copy="https://download.c.realme.com/flash/Rollbackpack/RMX3870/861_sign_RMX3870_11_C_OTA_1480_all_4fZJSM_00011011.zip"
+                    class="copy-btn px-2.5 py-1 border border-hairline rounded-[2px] font-mono text-[11px] uppercase tracking-[0.04em] text-ink hover:border-ink transition-colors"
+                  >
+                    <span data-i18n="ui.copy">Copy</span>
+                  </button>
+                </div>
+              </div>
+
+              <p data-i18n="s1.p2" class="text-[15px] text-ink">
+                Firmware install karne ke baad confirm karein ki device required version par hai.
+              </p>
+            </div>
+          </article>
+
+          <!-- STEP 02 -->
+          <article id="step-2" class="scroll-anchor py-7 sm:py-9 grid grid-cols-1 sm:grid-cols-[48px_minmax(0,1fr)] gap-2 sm:gap-5 items-start">
+            <div class="font-mono text-sm sm:text-base font-medium text-slate pt-0.5 select-none">02</div>
+            <div class="min-w-0">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2.5 mb-4">
+                <h2 data-i18n="s2.title" class="text-lg sm:text-[20px] font-semibold tracking-[-0.015em] text-ink">
+                  Required Files Download Karein
+                </h2>
+                <button
+                  type="button"
+                  data-step-done="2"
+                  aria-pressed="false"
+                  class="step-done-btn self-start sm:self-auto shrink-0 px-2.5 py-1 border border-hairline bg-alabaster text-slate hover:border-ink hover:text-ink rounded-[2px] font-mono text-[11px] uppercase tracking-[0.05em] transition-colors"
+                >
+                  <span data-i18n="ui.markDone">Mark done</span>
+                </button>
+              </div>
+
+              <p data-i18n="s2.p1" class="text-[15px] text-ink">
+                Neeche diye gaye link se required materials download karein:
+              </p>
+
+              <!-- Required Materials Link -->
+              <div class="my-4 bg-pure border border-hairline rounded-[2px] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div class="min-w-0 flex-1">
+                  <div data-i18n="ui.requiredMaterials" class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-0.5">
+                    Required Materials
+                  </div>
+                  <div class="overflow-x-auto artifact-scroll pb-0.5">
+                    <a
+                      href="https://www.mediafire.com/file/br7mjtv72xi8pcw/ROOTING+MATERIAL.zip/file"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-mono text-[12px] sm:text-[13px] text-vermilion underline underline-offset-4 hover:text-ink whitespace-nowrap"
+                    >
+                      https://www.mediafire.com/file/br7mjtv72xi8pcw/ROOTING+MATERIAL.zip/file
+                    </a>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <a
+                    href="https://www.mediafire.com/file/br7mjtv72xi8pcw/ROOTING+MATERIAL.zip/file"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-i18n="ui.openLink"
+                    class="px-2.5 py-1 border border-hairline rounded-[2px] font-mono text-[11px] uppercase tracking-[0.04em] text-ink hover:border-ink transition-colors"
+                  >
+                    Open link
+                  </a>
+                  <button
+                    type="button"
+                    data-copy="https://www.mediafire.com/file/br7mjtv72xi8pcw/ROOTING+MATERIAL.zip/file"
+                    class="copy-btn px-2.5 py-1 border border-hairline rounded-[2px] font-mono text-[11px] uppercase tracking-[0.04em] text-ink hover:border-ink transition-colors"
+                  >
+                    <span data-i18n="ui.copy">Copy</span>
+                  </button>
+                </div>
+              </div>
+
+              <p data-i18n="s2.p2" class="text-[15px] text-ink">
+                Archive extract karein aur <code class="inline-code">lk-patched-signed.img</code> file ko phone ki internal storage mein paste karein.
+              </p>
+
+              <!-- File Name & Location Artifacts -->
+              <div class="mt-4 space-y-2.5">
+                <div class="bg-pure border border-hairline rounded-[2px] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div class="min-w-0 flex-1">
+                    <div data-i18n="ui.fileName" class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-0.5">
+                      File Name
+                    </div>
+                    <div class="overflow-x-auto artifact-scroll pb-0.5">
+                      <code class="font-mono text-[12px] sm:text-[13px] text-ink whitespace-nowrap">lk-patched-signed.img</code>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    data-copy="lk-patched-signed.img"
+                    class="copy-btn self-start sm:self-auto shrink-0 px-2.5 py-1 border border-hairline rounded-[2px] font-mono text-[11px] uppercase tracking-[0.04em] text-ink hover:border-ink transition-colors"
+                  >
+                    <span data-i18n="ui.copy">Copy</span>
+                  </button>
+                </div>
+
+                <div class="bg-pure border border-hairline rounded-[2px] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div class="min-w-0 flex-1">
+                    <div data-i18n="ui.location" class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-0.5">
+                      Location
+                    </div>
+                    <div class="overflow-x-auto artifact-scroll pb-0.5">
+                      <code class="font-mono text-[12px] sm:text-[13px] text-ink whitespace-nowrap">/storage/emulated/0</code>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    data-copy="/storage/emulated/0"
+                    class="copy-btn self-start sm:self-auto shrink-0 px-2.5 py-1 border border-hairline rounded-[2px] font-mono text-[11px] uppercase tracking-[0.04em] text-ink hover:border-ink transition-colors"
+                  >
+                    <span data-i18n="ui.copy">Copy</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- STEP 03 -->
+          <article id="step-3" class="scroll-anchor py-7 sm:py-9 grid grid-cols-1 sm:grid-cols-[48px_minmax(0,1fr)] gap-2 sm:gap-5 items-start">
+            <div class="font-mono text-sm sm:text-base font-medium text-slate pt-0.5 select-none">03</div>
+            <div class="min-w-0">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2.5 mb-4">
+                <h2 data-i18n="s3.title" class="text-lg sm:text-[20px] font-semibold tracking-[-0.015em] text-ink">
+                  Temporary Root Setup
+                </h2>
+                <button
+                  type="button"
+                  data-step-done="3"
+                  aria-pressed="false"
+                  class="step-done-btn self-start sm:self-auto shrink-0 px-2.5 py-1 border border-hairline bg-alabaster text-slate hover:border-ink hover:text-ink rounded-[2px] font-mono text-[11px] uppercase tracking-[0.05em] transition-colors"
+                >
+                  <span data-i18n="ui.markDone">Mark done</span>
+                </button>
+              </div>
+
+              <ol class="space-y-2.5 text-[15px] text-ink">
+                <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2 items-baseline"><span class="font-mono text-xs text-slate">01.</span><span data-i18n="s3.l1">KernelSU Manager APK aur Root My Android APK install karein.</span></li>
+                <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2 items-baseline"><span class="font-mono text-xs text-slate">02.</span><span data-i18n="s3.l2">Root My Android app open karein.</span></li>
+                <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2 items-baseline"><span class="font-mono text-xs text-slate">03.</span><span data-i18n="s3.l3">Blue button par tap karein.</span></li>
+                <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2 items-baseline"><span class="font-mono text-xs text-slate">04.</span><span data-i18n="s3.l4">KernelSU Manager mein Superuser tab open karein.</span></li>
+                <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2 items-baseline"><span class="font-mono text-xs text-slate">05.</span><span data-i18n="s3.l5">MT Manager ko root permission grant karein.</span></li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- STEP 04 -->
+          <article id="step-4" class="scroll-anchor py-7 sm:py-9 grid grid-cols-1 sm:grid-cols-[48px_minmax(0,1fr)] gap-2 sm:gap-5 items-start">
+            <div class="font-mono text-sm sm:text-base font-medium text-slate pt-0.5 select-none">04</div>
+            <div class="min-w-0">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2.5 mb-4">
+                <h2 data-i18n="s4.title" class="text-lg sm:text-[20px] font-semibold tracking-[-0.015em] text-ink">
+                  MT Manager Terminal Setup
+                </h2>
+                <button
+                  type="button"
+                  data-step-done="4"
+                  aria-pressed="false"
+                  class="step-done-btn self-start sm:self-auto shrink-0 px-2.5 py-1 border border-hairline bg-alabaster text-slate hover:border-ink hover:text-ink rounded-[2px] font-mono text-[11px] uppercase tracking-[0.05em] transition-colors"
+                >
+                  <span data-i18n="ui.markDone">Mark done</span>
+                </button>
+              </div>
+
+              <ol class="space-y-2.5 text-[15px] text-ink">
+                <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2 items-baseline"><span class="font-mono text-xs text-slate">01.</span><span data-i18n="s4.l1">MT Manager open karein.</span></li>
+                <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2 items-baseline"><span class="font-mono text-xs text-slate">02.</span><span data-i18n="s4.l2">Three-dot menu se Terminal open karein.</span></li>
+                <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2 items-baseline"><span class="font-mono text-xs text-slate">03.</span><span data-i18n="s4.l3">Required CLI plugin install karein.</span></li>
+                <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2 items-baseline"><span class="font-mono text-xs text-slate">04.</span><span data-i18n="s4.l4">Terminal mein <code class="inline-code">su</code> command run karein.</span></li>
+                <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2 items-baseline"><span class="font-mono text-xs text-slate">05.</span><span data-i18n="s4.l5">Root permission prompt aaye to allow karein.</span></li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- STEP 05 -->
+          <article id="step-5" class="scroll-anchor py-7 sm:py-9 grid grid-cols-1 sm:grid-cols-[48px_minmax(0,1fr)] gap-2 sm:gap-5 items-start">
+            <div class="font-mono text-sm sm:text-base font-medium text-slate pt-0.5 select-none">05</div>
+            <div class="min-w-0">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2.5 mb-4">
+                <h2 data-i18n="s5.title" class="text-lg sm:text-[20px] font-semibold tracking-[-0.015em] text-ink">
+                  Root Shell Verify Karein
+                </h2>
+                <button
+                  type="button"
+                  data-step-done="5"
+                  aria-pressed="false"
+                  class="step-done-btn self-start sm:self-auto shrink-0 px-2.5 py-1 border border-hairline bg-alabaster text-slate hover:border-ink hover:text-ink rounded-[2px] font-mono text-[11px] uppercase tracking-[0.05em] transition-colors"
+                >
+                  <span data-i18n="ui.markDone">Mark done</span>
+                </button>
+              </div>
+
+              <p data-i18n="s5.p1" class="text-[15px] text-ink">
+                Ab <code class="inline-code">su</code> command chalao. Prompt <code class="inline-code">#</code> me badal jaye to root mil gaya.
+              </p>
+
+              <div class="mt-4 bg-pure border border-hairline rounded-[2px] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div class="min-w-0 flex-1">
+                  <div data-i18n="ui.command" class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-0.5">
+                    Command
+                  </div>
+                  <div class="overflow-x-auto artifact-scroll pb-0.5">
+                    <code class="font-mono text-[13px] font-medium text-ink whitespace-nowrap">su</code>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  data-copy="su"
+                  class="copy-btn self-start sm:self-auto shrink-0 px-2.5 py-1 border border-hairline rounded-[2px] font-mono text-[11px] uppercase tracking-[0.04em] text-ink hover:border-ink transition-colors"
+                >
+                  <span data-i18n="ui.copy">Copy</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- STEP 06 -->
+          <article id="step-6" class="scroll-anchor py-7 sm:py-9 grid grid-cols-1 sm:grid-cols-[48px_minmax(0,1fr)] gap-2 sm:gap-5 items-start">
+            <div class="font-mono text-sm sm:text-base font-medium text-slate pt-0.5 select-none">06</div>
+            <div class="min-w-0">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2.5 mb-4">
+                <h2 data-i18n="s6.title" class="text-lg sm:text-[20px] font-semibold tracking-[-0.015em] text-ink">
+                  Patched LK Image Flash Karein
+                </h2>
+                <button
+                  type="button"
+                  data-step-done="6"
+                  aria-pressed="false"
+                  class="step-done-btn self-start sm:self-auto shrink-0 px-2.5 py-1 border border-hairline bg-alabaster text-slate hover:border-ink hover:text-ink rounded-[2px] font-mono text-[11px] uppercase tracking-[0.05em] transition-colors"
+                >
+                  <span data-i18n="ui.markDone">Mark done</span>
+                </button>
+              </div>
+
+              <p data-i18n="s6.p1" class="text-[15px] text-ink">
+                Patched image ko dono slots mein flash karne ki zaroorat hoti hai. Ye do commands ek-ek karke chalao:
+              </p>
+
+              <!-- Slot A & Slot B Commands -->
+              <div class="my-4 space-y-2.5">
+                <div class="bg-pure border border-hairline rounded-[2px] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div class="min-w-0 flex-1">
+                    <div data-i18n="ui.slotA" class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-0.5">
+                      Slot A
+                    </div>
+                    <div class="overflow-x-auto artifact-scroll pb-0.5">
+                      <code class="font-mono text-[12px] sm:text-[13px] text-ink whitespace-nowrap">dd if=/sdcard/lk-patched-signed.img of=/dev/block/by-name/lk_a</code>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    data-copy="dd if=/sdcard/lk-patched-signed.img of=/dev/block/by-name/lk_a"
+                    class="copy-btn self-start sm:self-auto shrink-0 px-2.5 py-1 border border-hairline rounded-[2px] font-mono text-[11px] uppercase tracking-[0.04em] text-ink hover:border-ink transition-colors"
+                  >
+                    <span data-i18n="ui.copy">Copy</span>
+                  </button>
+                </div>
+
+                <div class="bg-pure border border-hairline rounded-[2px] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div class="min-w-0 flex-1">
+                    <div data-i18n="ui.slotB" class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-0.5">
+                      Slot B
+                    </div>
+                    <div class="overflow-x-auto artifact-scroll pb-0.5">
+                      <code class="font-mono text-[12px] sm:text-[13px] text-ink whitespace-nowrap">dd if=/sdcard/lk-patched-signed.img of=/dev/block/by-name/lk_b</code>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    data-copy="dd if=/sdcard/lk-patched-signed.img of=/dev/block/by-name/lk_b"
+                    class="copy-btn self-start sm:self-auto shrink-0 px-2.5 py-1 border border-hairline rounded-[2px] font-mono text-[11px] uppercase tracking-[0.04em] text-ink hover:border-ink transition-colors"
+                  >
+                    <span data-i18n="ui.copy">Copy</span>
+                  </button>
+                </div>
+              </div>
+
+              <p data-i18n="s6.p2" class="text-[15px] text-ink">
+                Dono slots me likhna zaroori hai — warna phone doosre slot se boot karke purana lk utha lega.
+              </p>
+
+              <!-- Vermilion Callout -->
+              <div class="mt-4 bg-warnbg border-t border-r border-b border-warnborder border-l-[3px] border-l-vermilion px-4 py-3.5">
+                <p data-i18n="s6.warnLabel" class="font-mono text-[11px] uppercase tracking-[0.06em] font-medium text-vermilion mb-1">
+                  Important
+                </p>
+                <p data-i18n="s6.warnText" class="text-[14px] text-ink">
+                  Is step mein galat partition par write karne se device permanently damage ho sakta hai. Sirf verified, device-specific image aur partition instructions ka use karein.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- STEP 07 -->
+          <article id="step-7" class="scroll-anchor py-7 sm:py-9 grid grid-cols-1 sm:grid-cols-[48px_minmax(0,1fr)] gap-2 sm:gap-5 items-start">
+            <div class="font-mono text-sm sm:text-base font-medium text-slate pt-0.5 select-none">07</div>
+            <div class="min-w-0">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2.5 mb-4">
+                <h2 data-i18n="s7.title" class="text-lg sm:text-[20px] font-semibold tracking-[-0.015em] text-ink">
+                  Sync Chalayein (Storage Write Complete Karein)
+                </h2>
+                <button
+                  type="button"
+                  data-step-done="7"
+                  aria-pressed="false"
+                  class="step-done-btn self-start sm:self-auto shrink-0 px-2.5 py-1 border border-hairline bg-alabaster text-slate hover:border-ink hover:text-ink rounded-[2px] font-mono text-[11px] uppercase tracking-[0.05em] transition-colors"
+                >
+                  <span data-i18n="ui.markDone">Mark done</span>
+                </button>
+              </div>
+
+              <p data-i18n="s7.p1" class="text-[15px] text-ink">
+                Step 6 mein dono <code class="inline-code">dd</code> commands run karne ke baad, MT Manager ke usi root terminal (<code class="inline-code">#</code>) mein neeche diya gaya <code class="inline-code">sync</code> command run karein:
+              </p>
+
+              <!-- Sync Command Artifact -->
+              <div class="my-4 bg-pure border border-hairline rounded-[2px] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div class="min-w-0 flex-1">
+                  <div data-i18n="ui.command" class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-0.5">
+                    Command
+                  </div>
+                  <div class="overflow-x-auto artifact-scroll pb-0.5">
+                    <code class="font-mono text-[13px] font-medium text-ink whitespace-nowrap">sync</code>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  data-copy="sync"
+                  class="copy-btn self-start sm:self-auto shrink-0 px-2.5 py-1 border border-hairline rounded-[2px] font-mono text-[11px] uppercase tracking-[0.04em] text-ink hover:border-ink transition-colors"
+                >
+                  <span data-i18n="ui.copy">Copy</span>
+                </button>
+              </div>
+
+              <!-- Clear 3-Step Breakdown -->
+              <ol class="space-y-2.5 text-[15px] text-ink">
+                <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2 items-baseline">
+                  <span class="font-mono text-xs text-slate">01.</span>
+                  <span data-i18n="s7.l1"><code class="inline-code">sync</code> run karne par screen par koi text ya output nahi aayega — yeh bilkul normal hai.</span>
+                </li>
+                <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2 items-baseline">
+                  <span class="font-mono text-xs text-slate">02.</span>
+                  <span data-i18n="s7.l2">5 se 10 second wait karein jab tak terminal mein naya <code class="inline-code">#</code> prompt wapas na aa jaye.</span>
+                </li>
+                <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2 items-baseline">
+                  <span class="font-mono text-xs text-slate">03.</span>
+                  <span data-i18n="s7.l3"><code class="inline-code">#</code> prompt wapas aane ka matlab hai ki patched <code class="inline-code">lk</code> image phone ki permanent storage mein safely write ho chuki hai.</span>
+                </li>
+              </ol>
+
+              <!-- Vermilion Callout -->
+              <div class="mt-4 bg-warnbg border-t border-r border-b border-warnborder border-l-[3px] border-l-vermilion px-4 py-3.5">
+                <p data-i18n="s7.whyLabel" class="font-mono text-[11px] uppercase tracking-[0.06em] font-medium text-vermilion mb-1">
+                  Kyun Zaroori Hai
+                </p>
+                <p data-i18n="s7.whyText" class="text-[14px] text-ink">
+                  <code class="inline-code">sync</code> command RAM buffer (cache) mein pending data ko permanent storage (UFS/eMMC) par flush karta hai. Jab tak <code class="inline-code">sync</code> complete na ho jaye, phone bilkul reboot ya power off na karein, warna flash incomplete reh sakta hai aur phone boot nahi hoga.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- STEP 08 -->
+          <article id="step-8" class="scroll-anchor py-7 sm:py-9 grid grid-cols-1 sm:grid-cols-[48px_minmax(0,1fr)] gap-2 sm:gap-5 items-start">
+            <div class="font-mono text-sm sm:text-base font-medium text-slate pt-0.5 select-none">08</div>
+            <div class="min-w-0">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2.5 mb-4">
+                <h2 data-i18n="s8.title" class="text-lg sm:text-[20px] font-semibold tracking-[-0.015em] text-ink">
+                  Developer Options Enable Karein
+                </h2>
+                <button
+                  type="button"
+                  data-step-done="8"
+                  aria-pressed="false"
+                  class="step-done-btn self-start sm:self-auto shrink-0 px-2.5 py-1 border border-hairline bg-alabaster text-slate hover:border-ink hover:text-ink rounded-[2px] font-mono text-[11px] uppercase tracking-[0.05em] transition-colors"
+                >
+                  <span data-i18n="ui.markDone">Mark done</span>
+                </button>
+              </div>
+
+              <p data-i18n="s8.p1" class="text-[15px] text-ink">
+                Settings mein jaakar Developer Options enable karein.
+              </p>
+              <p data-i18n="s8.p2" class="text-[15px] text-slate mt-3 mb-3">
+                Neeche diye gaye options ON karein:
+              </p>
+
+              <ul class="border-t border-b border-hairline divide-y divide-hairline max-w-md bg-pure">
+                <li class="px-3.5 py-2.5 flex items-center justify-between gap-4">
+                  <span class="text-[14px] font-medium text-ink">OEM Unlocking</span>
+                  <span data-i18n="ui.on" class="font-mono text-xs font-medium text-ink uppercase tracking-[0.06em]">ON</span>
+                </li>
+                <li class="px-3.5 py-2.5 flex items-center justify-between gap-4">
+                  <span class="text-[14px] font-medium text-ink">USB Debugging</span>
+                  <span data-i18n="ui.on" class="font-mono text-xs font-medium text-ink uppercase tracking-[0.06em]">ON</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- STEP 09 (Two-Tab Switcher: OTG visible by default, PC toggled cleanly) -->
+          <article id="step-9" class="scroll-anchor py-7 sm:py-9 grid grid-cols-1 sm:grid-cols-[48px_minmax(0,1fr)] gap-2 sm:gap-5 items-start">
+            <div class="font-mono text-sm sm:text-base font-medium text-slate pt-0.5 select-none">09</div>
+            <div class="min-w-0">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2.5 mb-4">
+                <h2 data-i18n="s9.title" class="text-lg sm:text-[20px] font-semibold tracking-[-0.015em] text-ink">
+                  Bootloader Unlock Aur Phone ON Karein (Bugjaeger OTG / PC)
+                </h2>
+                <button
+                  type="button"
+                  data-step-done="9"
+                  aria-pressed="false"
+                  class="step-done-btn self-start sm:self-auto shrink-0 px-2.5 py-1 border border-hairline bg-alabaster text-slate hover:border-ink hover:text-ink rounded-[2px] font-mono text-[11px] uppercase tracking-[0.05em] transition-colors"
+                >
+                  <span data-i18n="ui.markDone">Mark done</span>
+                </button>
+              </div>
+
+              <p data-i18n="s9.intro" class="text-[15px] text-ink mb-5">
+                Apna method select karein — doosre Android phone se Bugjaeger + OTG use karein ya Windows PC / Laptop se Platform Tools use karein. Dono methods mein connect karne se lekar unlock aur phone wapas ON karne tak ke poore steps neeche diye gaye hain.
+              </p>
+
+              <!-- Accessible Two-Tab Switcher -->
+              <div
+                role="tablist"
+                aria-label="Connection Method"
+                class="inline-flex border border-ink rounded-[2px] overflow-hidden bg-pure mb-6"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-otg"
+                  aria-controls="panel-otg"
+                  aria-selected="true"
+                  data-connect-tab="otg"
+                  data-i18n="s9.tabOtg"
+                  class="connect-tab px-3 sm:px-4 py-1.5 text-xs sm:text-[13px] font-medium bg-ink text-alabaster border-r border-ink transition-colors"
+                >
+                  Doosra Phone (Bugjaeger + OTG)
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-pc"
+                  aria-controls="panel-pc"
+                  aria-selected="false"
+                  data-connect-tab="pc"
+                  data-i18n="s9.tabPc"
+                  class="connect-tab px-3 sm:px-4 py-1.5 text-xs sm:text-[13px] font-medium bg-pure text-ink hover:bg-stonebg transition-colors"
+                >
+                  PC / Laptop (USB)
+                </button>
+              </div>
+
+              <!-- Panel 1: Bugjaeger + OTG (Visible by default) -->
+              <div id="panel-otg" role="tabpanel" aria-labelledby="tab-otg">
+                <ol class="space-y-5 text-[15px] text-ink">
+                  <!-- 01 -->
+                  <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2 items-baseline">
+                    <span class="font-mono text-xs text-slate">01.</span>
+                    <div class="min-w-0">
+                      <p data-i18n="s9.otg1">
+                        <strong>Connect Aur USB Debugging Allow Karein:</strong> Doosre Android phone mein <strong>Bugjaeger</strong> app install karke open karein. OTG cable se apna Realme P1 5G connect karein. Realme screen par "Allow USB Debugging" popup aaye to <strong>Always allow</strong> tick karke <strong>Allow</strong> tap karein. Bugjaeger ke top bar mein device detect hone dein.
+                      </p>
+                    </div>
+                  </li>
+
+                  <!-- 02 -->
+                  <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2 items-baseline">
+                    <span class="font-mono text-xs text-slate">02.</span>
+                    <div class="min-w-0">
+                      <p data-i18n="s9.otg2">
+                        <strong>Phone Ko Fastboot Mode Mein Le Jayein:</strong> Bugjaeger mein <strong>Commands (<code class="inline-code">&gt;_</code>)</strong> ya <strong>Interactive Shell</strong> tab open karein aur neeche diya command run karein (ya Commands tab mein <code class="inline-code">Reboot bootloader</code> option tap karein):
+                      </p>
+                      <div class="my-3 bg-pure border border-hairline rounded-[2px] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="min-w-0 flex-1">
+                          <div data-i18n="ui.bugjaegerAdb" class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-0.5">
+                            Bugjaeger ADB Command
+                          </div>
+                          <div class="overflow-x-auto artifact-scroll pb-0.5">
+                            <code class="font-mono text-[12px] sm:text-[13px] text-ink whitespace-nowrap">adb reboot bootloader</code>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          data-copy="adb reboot bootloader"
+                          class="copy-btn self-start sm:self-auto shrink-0 px-2.5 py-1 border border-hairline rounded-[2px] font-mono text-[11px] uppercase tracking-[0.04em] text-ink hover:border-ink transition-colors"
+                        >
+                          <span data-i18n="ui.copy">Copy</span>
+                        </button>
+                      </div>
+                      <p data-i18n="s9.otg2Note" class="text-[14px] text-slate">
+                        Realme P1 5G restart hokar <strong>Fastboot / Bootloader</strong> screen par aa jayega.
+                      </p>
+                    </div>
+                  </li>
+
+                  <!-- 03 -->
+                  <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2 items-baseline">
+                    <span class="font-mono text-xs text-slate">03.</span>
+                    <div class="min-w-0">
+                      <p data-i18n="s9.otg3">
+                        <strong>Bugjaeger Fastboot Tab Mein Device Verify Karein:</strong> Ab Bugjaeger mein <strong>Fastboot (lightning icon)</strong> tab par jayein. Agar doosre phone par USB/OTG permission popup dobara aaye to <strong>OK / Allow</strong> karein. Bottom-right blue <strong><code class="inline-code">&gt;_</code> (Fastboot Shell)</strong> button tap karein aur check karein ki device fastboot mein detect ho raha hai:
+                      </p>
+                      <div class="my-3 bg-pure border border-hairline rounded-[2px] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="min-w-0 flex-1">
+                          <div data-i18n="ui.checkFastboot" class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-0.5">
+                            Fastboot Check
+                          </div>
+                          <div class="overflow-x-auto artifact-scroll pb-0.5">
+                            <code class="font-mono text-[12px] sm:text-[13px] text-ink whitespace-nowrap">fastboot devices</code>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          data-copy="fastboot devices"
+                          class="copy-btn self-start sm:self-auto shrink-0 px-2.5 py-1 border border-hairline rounded-[2px] font-mono text-[11px] uppercase tracking-[0.04em] text-ink hover:border-ink transition-colors"
+                        >
+                          <span data-i18n="ui.copy">Copy</span>
+                        </button>
+                      </div>
+                      <p data-i18n="s9.otg3Note" class="text-[14px] text-slate">
+                        Output mein device ka serial number aur aage <code class="inline-code">fastboot</code> likha aana chahiye.
+                      </p>
+                    </div>
+                  </li>
+
+                  <!-- 04 -->
+                  <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2 items-baseline">
+                    <span class="font-mono text-xs text-slate">04.</span>
+                    <div class="min-w-0">
+                      <p data-i18n="s9.otg4">
+                        <strong>Bootloader Unlock Command Run Karein:</strong> Isi Fastboot Shell mein unlock command chalayein:
+                      </p>
+                      <div class="my-3 bg-pure border border-hairline rounded-[2px] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="min-w-0 flex-1">
+                          <div data-i18n="ui.unlockCmd" class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-0.5">
+                            Unlock Command
+                          </div>
+                          <div class="overflow-x-auto artifact-scroll pb-0.5">
+                            <code class="font-mono text-[12px] sm:text-[13px] text-ink whitespace-nowrap">fastboot flashing unlock</code>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          data-copy="fastboot flashing unlock"
+                          class="copy-btn self-start sm:self-auto shrink-0 px-2.5 py-1 border border-hairline rounded-[2px] font-mono text-[11px] uppercase tracking-[0.04em] text-ink hover:border-ink transition-colors"
+                        >
+                          <span data-i18n="ui.copy">Copy</span>
+                        </button>
+                      </div>
+                    </div>
+                  </li>
+
+                  <!-- 05 -->
+                  <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2 items-baseline">
+                    <span class="font-mono text-xs text-slate">05.</span>
+                    <div class="min-w-0">
+                      <p data-i18n="s9.otg5">
+                        <strong>Realme Screen Par Unlock Confirm Karein:</strong> Command chalte hi Realme P1 5G ki screen par ek confirmation warning aayegi. Screen par likhe instructions carefully padhein aur bataye gaye <strong>Volume button</strong> (Volume Up ya Volume Down, jo screen par likha ho) ko press karke <strong>Unlock</strong> confirm karein. Bugjaeger mein <code class="inline-code">OKAY</code> / <code class="inline-code">Finished</code> dikhai dega.
+                      </p>
+                    </div>
+                  </li>
+
+                  <!-- 06 -->
+                  <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2 items-baseline">
+                    <span class="font-mono text-xs text-slate">06.</span>
+                    <div class="min-w-0">
+                      <p data-i18n="s9.otg6Title" class="font-semibold text-ink mb-2">
+                        Unlock Ke Baad Phone ON Kaise Karein:
+                      </p>
+                      <ul class="space-y-2 text-[14.5px] text-ink list-disc pl-4">
+                        <li data-i18n="s9.otg6a">
+                          Confirm karte hi phone aksar khud reboot hokar factory data wipe start kar deta hai.
+                        </li>
+                        <li data-i18n="s9.otg6b">
+                          Agar phone Fastboot screen par hi ruka hua hai, to Bugjaeger Fastboot Shell mein ye command run karein:
+                        </li>
+                      </ul>
+
+                      <div class="my-3 bg-pure border border-hairline rounded-[2px] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="min-w-0 flex-1">
+                          <div data-i18n="ui.rebootPhone" class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-0.5">
+                            Reboot Phone Command
+                          </div>
+                          <div class="overflow-x-auto artifact-scroll pb-0.5">
+                            <code class="font-mono text-[12px] sm:text-[13px] text-ink whitespace-nowrap">fastboot reboot</code>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          data-copy="fastboot reboot"
+                          class="copy-btn self-start sm:self-auto shrink-0 px-2.5 py-1 border border-hairline rounded-[2px] font-mono text-[11px] uppercase tracking-[0.04em] text-ink hover:border-ink transition-colors"
+                        >
+                          <span data-i18n="ui.copy">Copy</span>
+                        </button>
+                      </div>
+
+                      <ul class="space-y-2 text-[14.5px] text-ink list-disc pl-4">
+                        <li data-i18n="s9.otg6c">
+                          (Agar OTG cable disconnect ho gayi ho, to phone ka Power button 10 second tak hold karke bhi restart kar sakte hain.)
+                        </li>
+                        <li data-i18n="s9.otg6d">
+                          Phone ON hote waqt <strong>"Orange State / Your device has been unlocked"</strong> warning aayegi — ghabrayein nahi, ye unlocked bootloader par normal hai. 5 second mein phone khud aage boot ho jayega (ya Power button ek baar dabayein).
+                        </li>
+                        <li data-i18n="s9.otg6e">
+                          Data wipe hone ki wajah se pehle boot mein <strong>3 se 5 minute</strong> lag sakte hain; screen aane tak phone ko band na karein.
+                        </li>
+                      </ul>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+
+              <!-- Panel 2: PC / Laptop (Hidden by default, toggled via JS) -->
+              <div id="panel-pc" role="tabpanel" aria-labelledby="tab-pc" class="hidden">
+                <ol class="space-y-5 text-[15px] text-ink">
+                  <!-- 01 -->
+                  <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2 items-baseline">
+                    <span class="font-mono text-xs text-slate">01.</span>
+                    <div class="min-w-0">
+                      <p data-i18n="s9.pc1">
+                        <strong>Platform Tools Aur Drivers Setup Karein:</strong> PC mein Android <strong>Platform Tools</strong> download karke extract karein aur Realme / MediaTek USB drivers install rakhein. Original USB cable se Realme P1 5G ko PC se connect karein, phone notification mein <strong>File Transfer (MTP)</strong> select karein, aur "Allow USB Debugging" popup par <strong>Allow</strong> tap karein.
+                      </p>
+                    </div>
+                  </li>
+
+                  <!-- 02 -->
+                  <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2 items-baseline">
+                    <span class="font-mono text-xs text-slate">02.</span>
+                    <div class="min-w-0">
+                      <p data-i18n="s9.pc2">
+                        <strong>Terminal Open Karein Aur ADB Verify Karein:</strong> <code class="inline-code">platform-tools</code> folder open karein, address bar mein <code class="inline-code">cmd</code> likhkar Enter dabayein, aur check karein ki phone detect ho raha hai:
+                      </p>
+                      <div class="my-3 bg-pure border border-hairline rounded-[2px] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="min-w-0 flex-1">
+                          <div data-i18n="ui.checkAdb" class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-0.5">
+                            ADB Check
+                          </div>
+                          <div class="overflow-x-auto artifact-scroll pb-0.5">
+                            <code class="font-mono text-[12px] sm:text-[13px] text-ink whitespace-nowrap">adb devices</code>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          data-copy="adb devices"
+                          class="copy-btn self-start sm:self-auto shrink-0 px-2.5 py-1 border border-hairline rounded-[2px] font-mono text-[11px] uppercase tracking-[0.04em] text-ink hover:border-ink transition-colors"
+                        >
+                          <span data-i18n="ui.copy">Copy</span>
+                        </button>
+                      </div>
+                      <p data-i18n="s9.pc2Note" class="text-[14px] text-slate">
+                        Serial number ke aage <code class="inline-code">device</code> likha aana chahiye. Agar <code class="inline-code">unauthorized</code> aaye to Realme screen par USB Debugging Allow karein.
+                      </p>
+                    </div>
+                  </li>
+
+                  <!-- 03 -->
+                  <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2 items-baseline">
+                    <span class="font-mono text-xs text-slate">03.</span>
+                    <div class="min-w-0">
+                      <p data-i18n="s9.pc3">
+                        <strong>Phone Ko Fastboot Mode Mein Reboot Karein:</strong>
+                      </p>
+                      <div class="my-3 bg-pure border border-hairline rounded-[2px] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="min-w-0 flex-1">
+                          <div data-i18n="ui.enterFastboot" class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-0.5">
+                            Enter Fastboot
+                          </div>
+                          <div class="overflow-x-auto artifact-scroll pb-0.5">
+                            <code class="font-mono text-[12px] sm:text-[13px] text-ink whitespace-nowrap">adb reboot bootloader</code>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          data-copy="adb reboot bootloader"
+                          class="copy-btn self-start sm:self-auto shrink-0 px-2.5 py-1 border border-hairline rounded-[2px] font-mono text-[11px] uppercase tracking-[0.04em] text-ink hover:border-ink transition-colors"
+                        >
+                          <span data-i18n="ui.copy">Copy</span>
+                        </button>
+                      </div>
+                      <p data-i18n="s9.pc3Note" class="text-[14px] text-slate">
+                        Phone reboot hokar Fastboot screen par chala jayega.
+                      </p>
+                    </div>
+                  </li>
+
+                  <!-- 04 -->
+                  <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2 items-baseline">
+                    <span class="font-mono text-xs text-slate">04.</span>
+                    <div class="min-w-0">
+                      <p data-i18n="s9.pc4">
+                        <strong>Fastboot Connection Verify Karein:</strong>
+                      </p>
+                      <div class="my-3 bg-pure border border-hairline rounded-[2px] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="min-w-0 flex-1">
+                          <div data-i18n="ui.checkFastboot" class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-0.5">
+                            Fastboot Check
+                          </div>
+                          <div class="overflow-x-auto artifact-scroll pb-0.5">
+                            <code class="font-mono text-[12px] sm:text-[13px] text-ink whitespace-nowrap">fastboot devices</code>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          data-copy="fastboot devices"
+                          class="copy-btn self-start sm:self-auto shrink-0 px-2.5 py-1 border border-hairline rounded-[2px] font-mono text-[11px] uppercase tracking-[0.04em] text-ink hover:border-ink transition-colors"
+                        >
+                          <span data-i18n="ui.copy">Copy</span>
+                        </button>
+                      </div>
+                      <p data-i18n="s9.pc4Note" class="text-[14px] text-slate">
+                        Serial number + <code class="inline-code">fastboot</code> aana chahiye. Agar list blank aaye to Windows Device Manager mein Android/Fastboot driver update karein.
+                      </p>
+                    </div>
+                  </li>
+
+                  <!-- 05 -->
+                  <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2 items-baseline">
+                    <span class="font-mono text-xs text-slate">05.</span>
+                    <div class="min-w-0">
+                      <p data-i18n="s9.pc5">
+                        <strong>Bootloader Unlock Command Run Karein:</strong>
+                      </p>
+                      <div class="my-3 bg-pure border border-hairline rounded-[2px] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="min-w-0 flex-1">
+                          <div data-i18n="ui.unlockCmd" class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-0.5">
+                            Unlock Command
+                          </div>
+                          <div class="overflow-x-auto artifact-scroll pb-0.5">
+                            <code class="font-mono text-[12px] sm:text-[13px] text-ink whitespace-nowrap">fastboot flashing unlock</code>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          data-copy="fastboot flashing unlock"
+                          class="copy-btn self-start sm:self-auto shrink-0 px-2.5 py-1 border border-hairline rounded-[2px] font-mono text-[11px] uppercase tracking-[0.04em] text-ink hover:border-ink transition-colors"
+                        >
+                          <span data-i18n="ui.copy">Copy</span>
+                        </button>
+                      </div>
+                      <p data-i18n="s9.pc5Note" class="text-[14px] text-slate">
+                        Realme P1 5G ki screen par unlock confirmation prompt aayega. Screen par likhe instruction ke hisaab se <strong>Volume button</strong> press karke <strong>Unlock</strong> confirm karein. PC CMD mein <code class="inline-code">OKAY</code> / <code class="inline-code">Finished</code> show hoga.
+                      </p>
+                    </div>
+                  </li>
+
+                  <!-- 06 -->
+                  <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2 items-baseline">
+                    <span class="font-mono text-xs text-slate">06.</span>
+                    <div class="min-w-0">
+                      <p data-i18n="s9.pc6Title" class="font-semibold text-ink mb-2">
+                        Unlock Ke Baad Phone ON Kaise Karein:
+                      </p>
+                      <ul class="space-y-2 text-[14.5px] text-ink list-disc pl-4">
+                        <li data-i18n="s9.pc6a">
+                          Confirm karne ke baad agar phone apne aap reboot na ho aur Fastboot screen par hi ruka rahe, to PC terminal mein ye command chalayein:
+                        </li>
+                      </ul>
+
+                      <div class="my-3 bg-pure border border-hairline rounded-[2px] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="min-w-0 flex-1">
+                          <div data-i18n="ui.rebootPhone" class="font-mono text-[10px] uppercase tracking-[0.08em] text-slate mb-0.5">
+                            Reboot Phone Command
+                          </div>
+                          <div class="overflow-x-auto artifact-scroll pb-0.5">
+                            <code class="font-mono text-[12px] sm:text-[13px] text-ink whitespace-nowrap">fastboot reboot</code>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          data-copy="fastboot reboot"
+                          class="copy-btn self-start sm:self-auto shrink-0 px-2.5 py-1 border border-hairline rounded-[2px] font-mono text-[11px] uppercase tracking-[0.04em] text-ink hover:border-ink transition-colors"
+                        >
+                          <span data-i18n="ui.copy">Copy</span>
+                        </button>
+                      </div>
+
+                      <ul class="space-y-2 text-[14.5px] text-ink list-disc pl-4">
+                        <li data-i18n="s9.pc6b">
+                          Phone restart hote hi aap USB cable safely nikal sakte hain.
+                        </li>
+                        <li data-i18n="s9.pc6c">
+                          Boot screen par <strong>"Orange State / Your device has been unlocked"</strong> message aayega — ye bilkul normal hai. 5 second wait karein (ya Power button ek baar press karein) aur phone boot ho jayega.
+                        </li>
+                        <li data-i18n="s9.pc6d">
+                          Factory wipe ke baad pehla boot <strong>3 se 5 minute</strong> le sakta hai; welcome setup screen aane tak wait karein.
+                        </li>
+                      </ul>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </article>
+
+          <!-- STEP 10 -->
+          <article id="step-10" class="scroll-anchor py-7 sm:py-9 grid grid-cols-1 sm:grid-cols-[48px_minmax(0,1fr)] gap-2 sm:gap-5 items-start">
+            <div class="font-mono text-sm sm:text-base font-medium text-slate pt-0.5 select-none">10</div>
+            <div class="min-w-0">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2.5 mb-4">
+                <h2 data-i18n="s10.title" class="text-lg sm:text-[20px] font-semibold tracking-[-0.015em] text-ink">
+                  Final Verification &amp; Post-Unlock Check
+                </h2>
+                <button
+                  type="button"
+                  data-step-done="10"
+                  aria-pressed="false"
+                  class="step-done-btn self-start sm:self-auto shrink-0 px-2.5 py-1 border border-hairline bg-alabaster text-slate hover:border-ink hover:text-ink rounded-[2px] font-mono text-[11px] uppercase tracking-[0.05em] transition-colors"
+                >
+                  <span data-i18n="ui.markDone">Mark done</span>
+                </button>
+              </div>
+
+              <div class="space-y-3 text-[15px] text-ink">
+                <p data-i18n="s10.p1">
+                  Bootloader unlock karne se pehle confirm karein ki device aur firmware compatible hain aur saara data backed up hai.
+                </p>
+                <p data-i18n="s10.p2">
+                  Unlock confirmation device ki screen par aaye to use carefully review karein. Bootloader unlock hone par phone ka data wipe ho sakta hai.
+                </p>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-hairline">
+                <p data-i18n="s10.checkLabel" class="font-mono text-[11px] uppercase tracking-[0.08em] text-slate mb-2.5">
+                  Post-Unlock Check
+                </p>
+                <ul class="space-y-2.5 text-[14.5px] text-ink list-disc pl-4">
+                  <li data-i18n="s10.c1">
+                    Phone setup complete hone ke baad Settings &gt; Developer Options mein check karein: <strong>OEM Unlocking</strong> greyed-out aur "Bootloader is already unlocked" dikhna chahiye.
+                  </li>
+                  <li data-i18n="s10.c2">
+                    Har restart par dikhne wali Orange State screen normal hai aur ye confirm karti hai ki bootloader successfully unlock ho chuka hai.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- STEP 10 -->
+          <article id="step-10" class="scroll-anchor py-7 sm:py-9 grid grid-cols-1 sm:grid-cols-[48px_minmax(0,1fr)] gap-2 sm:gap-5 items-start">
+            <div class="font-mono text-sm sm:text-base font-medium text-slate pt-0.5 select-none">10</div>
+            <div class="min-w-0">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2.5 mb-4">
+                <h2 data-i18n="s10.title" class="text-lg sm:text-[20px] font-semibold tracking-[-0.015em] text-ink">
+                  Bootloader Unlock
+                </h2>
+                <button
+                  type="button"
+                  data-step-done="10"
+                  aria-pressed="false"
+                  class="step-done-btn self-start sm:self-auto shrink-0 px-2.5 py-1 border border-hairline bg-alabaster text-slate hover:border-ink hover:text-ink rounded-[2px] font-mono text-[11px] uppercase tracking-[0.05em] transition-colors"
+                >
+                  <span data-i18n="ui.markDone">Mark done</span>
+                </button>
+              </div>
+
+              <div class="space-y-3 text-[15px] text-ink">
+                <p data-i18n="s10.p1">
+                  Bootloader unlock karne se pehle confirm karein ki device aur firmware compatible hain aur saara data backed up hai.
+                </p>
+                <p data-i18n="s10.p2">
+                  Unlock confirmation device ki screen par aaye to use carefully review karein. Bootloader unlock hone par phone ka data wipe ho sakta hai.
+                </p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Reference Footer -->
+  <footer id="reference" class="bg-stonebg border-t border-ink mt-auto">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+        <div class="md:col-span-3">
+          <p data-i18n="footer.deviceLabel" class="font-mono text-[11px] uppercase tracking-[0.08em] text-slate mb-1">
+            Device
+          </p>
+          <p class="font-mono text-[13px] text-ink">
+            Realme P1 5G (RMX3870)
+          </p>
+        </div>
+
+        <div class="md:col-span-3">
+          <p data-i18n="footer.guideLabel" class="font-mono text-[11px] uppercase tracking-[0.08em] text-slate mb-1">
+            Guide
+          </p>
+          <p data-i18n="footer.guideValue" class="text-sm text-ink">
+            Bootloader Unlock
+          </p>
+        </div>
+
+        <div class="md:col-span-4">
+          <p data-i18n="footer.disclaimerLabel" class="font-mono text-[11px] uppercase tracking-[0.08em] text-slate mb-1">
+            Disclaimer
+          </p>
+          <p data-i18n="footer.disclaimerValue" class="text-sm text-ink">
+            Follow this guide at your own risk.
+          </p>
+        </div>
+
+        <div class="md:col-span-2 md:text-right">
+          <a
+            href="#top"
+            data-i18n="ui.backToTop"
+            class="inline-block font-mono text-xs uppercase tracking-[0.06em] text-ink hover:text-vermilion border-b border-hairline hover:border-vermilion pb-0.5 transition-colors"
+          >
+            Back to top
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Clean, Syntax-Verified Enhancement Script -->
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEYS = {
+        lang: 'rmx3870_static_lang_v1',
+        steps: 'rmx3870_static_steps_v1',
+        warnings: 'rmx3870_static_warns_v1',
+        tab: 'rmx3870_static_tab_v1',
+      };
+
+      function safeGet(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function safeSet(key, val) {
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (e) {
+          // Ignore in sandboxed WebViews
+        }
+      }
+
+      function safeLoadList(key) {
+        try {
+          var raw = safeGet(key);
+          var parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function safeSaveList(key, arr) {
+        try {
+          safeSet(key, JSON.stringify(arr));
+        } catch (e) {
+          // Ignore
+        }
+      }
+
+      // Snapshot of Original Hinglish HTML populated on DOMContentLoaded
+      var origSnapshot = {};
+
+      // English and Hindi dictionaries (in-place text/HTML updates only)
+      var DICT = {
+        en: {
+          'meta.eyebrow': 'TECHNICAL DOCUMENTATION',
+          'meta.title': 'Realme P1 5G (RMX3870) – Bootloader Unlock Guide',
+          'meta.deviceLabel': 'Device',
+          'meta.levelLabel': 'Level',
+          'meta.levelValue': 'Advanced',
+          'meta.stepsLabel': 'Steps',
+          'meta.stepsValue': '10 Steps',
+          'meta.progressLabel': 'Progress',
+          'nav.stepIndex': 'Step Index',
+          'ui.reset': 'Reset',
+          'ui.resetProgress': 'Reset progress',
+          'ui.acknowledged': 'acknowledged',
+          'ui.markDone': 'Mark done',
+          'ui.done': '[x] Done',
+          'ui.copy': 'Copy',
+          'ui.copied': 'Copied',
+          'ui.openLink': 'Open link',
+          'ui.firmwareDownload': 'Firmware Download',
+          'ui.requiredMaterials': 'Required Materials',
+          'ui.fileName': 'File Name',
+          'ui.location': 'Location',
+          'ui.command': 'Command',
+          'ui.slotA': 'Slot A',
+          'ui.slotB': 'Slot B',
+          'ui.on': 'ON',
+          'ui.checkAdb': 'ADB Check',
+          'ui.bugjaegerAdb': 'Bugjaeger ADB Command',
+          'ui.enterFastboot': 'Enter Fastboot',
+          'ui.checkFastboot': 'Fastboot Check',
+          'ui.unlockCmd': 'Unlock Command',
+          'ui.rebootPhone': 'Reboot Phone Command',
+          'ui.backToTop': 'Back to top',
+          'warning.heading': 'Important Warning',
+          'warning.w0': 'Unlocking the bootloader will wipe all data on the phone.',
+          'warning.w1': 'Flashing the wrong firmware or partition can brick the phone.',
+          'warning.w2': 'Keep the battery level above 60%.',
+          'warning.w3': 'Back up your data before proceeding.',
+          'idx.s1': 'Rollback Firmware',
+          'idx.s2': 'Required Files',
+          'idx.s3': 'Temporary Root',
+          'idx.s4': 'MT Terminal Setup',
+          'idx.s5': 'Verify Root Shell',
+          'idx.s6': 'Patched LK Flash',
+          'idx.s7': 'Sync Storage',
+          'idx.s8': 'Developer Options',
+          'idx.s9': 'Connect (OTG / PC)',
+          'idx.s10': 'Bootloader Unlock',
+          's1.title': 'Flash Rollback Firmware',
+          's1.p1': 'Download the rollback firmware for RMX3870:',
+          's1.p2': 'After installing the firmware, confirm that the device is running the required version.',
+          's2.title': 'Download Required Files',
+          's2.p1': 'Download the required materials from the link below:',
+          's2.p2': 'Extract the archive and paste the <code class="inline-code">lk-patched-signed.img</code> file into the phone\'s internal storage.',
+          's3.title': 'Temporary Root Setup',
+          's3.l1': 'Install KernelSU Manager APK and Root My Android APK.',
+          's3.l2': 'Open the Root My Android app.',
+          's3.l3': 'Tap the blue button.',
+          's3.l4': 'Open the Superuser tab in KernelSU Manager.',
+          's3.l5': 'Grant root permission to MT Manager.',
+          's4.title': 'MT Manager Terminal Setup',
+          's9.title': 'Unlock Bootloader & Power ON Phone (Bugjaeger OTG / PC)',
+          's9.intro': 'Choose your method — use Bugjaeger + OTG from another Android phone or Platform Tools from a Windows PC / Laptop. Both methods below cover the complete process from connecting and unlocking to turning the phone back ON.',
+          's9.tabOtg': 'Another Phone (Bugjaeger + OTG)',
+          's9.tabPc': 'PC / Laptop (USB)',
+          's9.otg1': '<strong>Connect &amp; Allow USB Debugging:</strong> Install and open <strong>Bugjaeger</strong> on a second Android phone. Connect your Realme P1 5G using an OTG cable. When the "Allow USB Debugging" popup appears on the Realme screen, check <strong>Always allow</strong> and tap <strong>Allow</strong>. Wait for the device to appear in Bugjaeger\'s top bar.',
+          's9.otg2': '<strong>Boot Phone into Fastboot Mode:</strong> Open the <strong>Commands (<code class="inline-code">&gt;_</code>)</strong> or <strong>Interactive Shell</strong> tab in Bugjaeger and run the command below (or tap <code class="inline-code">Reboot bootloader</code> in the Commands tab):',
+          's9.otg2Note': 'The Realme P1 5G will restart into the <strong>Fastboot / Bootloader</strong> screen.',
+          's9.otg3': '<strong>Verify Device in Bugjaeger Fastboot Tab:</strong> Switch to the <strong>Fastboot (lightning icon)</strong> tab in Bugjaeger. If a USB/OTG permission popup appears again on the host phone, tap <strong>OK / Allow</strong>. Tap the blue bottom-right <strong><code class="inline-code">&gt;_</code> (Fastboot Shell)</strong> button and verify the device is detected:',
+          's9.otg3Note': 'The output should list your device serial number followed by <code class="inline-code">fastboot</code>.',
+          's9.otg4': '<strong>Run the Bootloader Unlock Command:</strong> In the same Fastboot Shell, run the unlock command:',
+          's9.otg5': '<strong>Confirm Unlock on the Realme Screen:</strong> A confirmation warning will appear on the Realme P1 5G screen. Read the on-screen instructions carefully and press the indicated <strong>Volume button</strong> (Volume Up or Volume Down, as shown on screen) to confirm <strong>Unlock</strong>. Bugjaeger will display <code class="inline-code">OKAY</code> / <code class="inline-code">Finished</code>.',
+          's9.otg6Title': 'How to Turn the Phone Back ON After Unlock:',
+          's9.otg6a': 'Right after confirming, the phone usually reboots automatically and starts a factory data wipe.',
+          's9.otg6b': 'If the phone stays on the Fastboot screen, run this command in Bugjaeger Fastboot Shell:',
+          's9.otg6c': '(If the OTG cable was disconnected, you can also hold the phone\'s Power button for 10 seconds to restart it.)',
+          's9.otg6d': 'While powering ON, an <strong>"Orange State / Your device has been unlocked"</strong> warning will appear — do not worry, this is normal on an unlocked bootloader. The phone will continue booting automatically after 5 seconds (or press the Power button once).',
+          's9.otg6e': 'Because of the factory data wipe, the first boot can take <strong>3 to 5 minutes</strong>; do not power off the phone until the setup screen appears.',
+          's9.pc1': '<strong>Set Up Platform Tools &amp; Drivers:</strong> Download and extract Android <strong>Platform Tools</strong> on your PC and install Realme / MediaTek USB drivers. Connect the Realme P1 5G to your PC with an original USB cable, select <strong>File Transfer (MTP)</strong> in the phone notification, and tap <strong>Allow</strong> on the "Allow USB Debugging" popup.',
+          's9.pc2': '<strong>Open Terminal &amp; Verify ADB:</strong> Open the <code class="inline-code">platform-tools</code> folder, type <code class="inline-code">cmd</code> in the address bar and press Enter, then check if the phone is detected:',
+          's9.pc2Note': 'Your serial number should appear followed by <code class="inline-code">device</code>. If it shows <code class="inline-code">unauthorized</code>, allow USB Debugging on the Realme screen.',
+          's9.pc3': '<strong>Reboot Phone into Fastboot Mode:</strong>',
+          's9.pc3Note': 'The phone will reboot into the Fastboot screen.',
+          's9.pc4': '<strong>Verify Fastboot Connection:</strong>',
+          's9.pc4Note': 'Your serial number + <code class="inline-code">fastboot</code> should be listed. If the output is blank, update the Android/Fastboot driver in Windows Device Manager.',
+          's9.pc5': '<strong>Run the Bootloader Unlock Command:</strong>',
+          's9.pc5Note': 'An unlock confirmation prompt will appear on the Realme P1 5G screen. Press the indicated <strong>Volume button</strong> per the on-screen instructions to confirm <strong>Unlock</strong>. PC CMD will display <code class="inline-code">OKAY</code> / <code class="inline-code">Finished</code>.',
+          's9.pc6Title': 'How to Turn the Phone Back ON After Unlock:',
+          's9.pc6a': 'After confirming, if the phone does not reboot automatically and remains on the Fastboot screen, run this command in the PC terminal:',
+          's9.pc6b': 'Once the phone restarts, you can safely unplug the USB cable.',
+          's9.pc6c': 'An <strong>"Orange State / Your device has been unlocked"</strong> message will appear on the boot screen — this is completely normal. Wait 5 seconds (or press the Power button once) and the phone will boot.',
+          's9.pc6d': 'After the factory wipe, the first boot may take <strong>3 to 5 minutes</strong>; wait until the welcome setup screen appears.',
+          's10.title': 'Final Verification & Post-Unlock Check',
+          's10.p1': 'Before unlocking the bootloader, confirm that the device and firmware are compatible and that all data is backed up.',
+          's10.p2': 'Carefully review the unlock confirmation when it appears on the device screen. Unlocking the bootloader may wipe all data on the phone.',
+          's10.checkLabel': 'Post-Unlock Check',
+          's10.c1': 'After completing phone setup, check Settings &gt; Developer Options: <strong>OEM Unlocking</strong> should be greyed out and display "Bootloader is already unlocked".',
+          's10.c2': 'The Orange State screen shown on every restart is normal and confirms that the bootloader has been successfully unlocked.',
+          'footer.deviceLabel': 'Device',
+          'footer.guideLabel': 'Guide',
+          'footer.guideValue': 'Bootloader Unlock',
+          'footer.disclaimerLabel': 'Disclaimer',
+          'footer.disclaimerValue': 'Follow this guide at your own risk.',
+        },
+        hi: {
+          'meta.eyebrow': 'तकनीकी मार्गदर्शिका',
+          'meta.title': 'Realme P1 5G (RMX3870) – बूटलोडर अनलॉक गाइड',
+          'meta.deviceLabel': 'डिवाइस',
+          'meta.levelLabel': 'स्तर',
+          'meta.levelValue': 'एडवांस्ड (Advanced)',
+          'meta.stepsLabel': 'चरण',
+          'meta.stepsValue': '10 चरण',
+          'meta.progressLabel': 'प्रगति',
+          'nav.stepIndex': 'चरण सूची',
+          'ui.reset': 'रीसेट',
+          'ui.resetProgress': 'प्रगति रीसेट करें',
+          'ui.acknowledged': 'पुष्टि की गई',
+          'ui.markDone': 'पूर्ण करें',
+          'ui.done': '[x] पूर्ण',
+          'ui.copy': 'कॉपी',
+          'ui.copied': 'कॉपी हो गया',
+          'ui.openLink': 'लिंक खोलें',
+          'ui.firmwareDownload': 'फर्मवेयर डाउनलोड',
+          'ui.requiredMaterials': 'आवश्यक सामग्री',
+          'ui.fileName': 'फ़ाइल का नाम',
+          'ui.location': 'लोकेशन',
+          'ui.command': 'कमांड',
+          'ui.slotA': 'स्लॉट A',
+          'ui.slotB': 'स्लॉट B',
+          'ui.on': 'चालू (ON)',
+          'ui.checkAdb': 'ADB जांचें',
+          'ui.bugjaegerAdb': 'Bugjaeger ADB कमांड',
+          'ui.enterFastboot': 'Fastboot में जाएं',
+          'ui.checkFastboot': 'Fastboot जांचें',
+          'ui.unlockCmd': 'अनलॉक कमांड',
+          'ui.rebootPhone': 'फ़ोन रीबूट कमांड',
+          'ui.backToTop': 'ऊपर जाएं',
+          'warning.heading': 'महत्वपूर्ण चेतावनी',
+          'warning.w0': 'बूटलोडर अनलॉक करने से फोन का पूरा डेटा वाइप हो जाएगा।',
+          'warning.w1': 'गलत फर्मवेयर या पार्टीशन फ्लैश करने से फोन ब्रिक हो सकता है।',
+          'warning.w2': 'बैटरी 60% से ज़्यादा रखें।',
+          'warning.w3': 'आगे बढ़ने से पहले अपने डेटा का बैकअप लें।',
+          'idx.s1': 'रोलबैक फर्मवेयर',
+          'idx.s2': 'आवश्यक फ़ाइलें',
+          'idx.s3': 'अस्थायी रूट',
+          'idx.s4': 'MT टर्मिनल सेटअप',
+          'idx.s5': 'रूट शेल वेरिफाई',
+          'idx.s6': 'पैच्ड LK फ्लैश',
+          'idx.s7': 'सिंक स्टोरेज',
+          'idx.s8': 'डेवलपर विकल्प',
+          'idx.s9': 'कनेक्ट (OTG / PC)',
+          'idx.s10': 'बूटलोडर अनलॉक',
+          's1.title': 'रोलबैक फर्मवेयर फ्लैश करें',
+          's1.p1': 'RMX3870 के लिए रोलबैक फर्मवेयर डाउनलोड करें:',
+          's1.p2': 'फर्मवेयर इंस्टॉल करने के बाद पुष्टि करें कि डिवाइस आवश्यक वर्ज़न पर है।',
+          's2.title': 'आवश्यक फ़ाइलें डाउनलोड करें',
+          's2.p1': 'नीचे दिए गए लिंक से आवश्यक सामग्री डाउनलोड करें:',
+          's2.p2': 'आर्काइव एक्सट्रैक्ट करें और <code class="inline-code">lk-patched-signed.img</code> फ़ाइल को फोन के इंटरनल स्टोरेज में पेस्ट करें।',
+          's3.title': 'अस्थायी रूट सेटअप',
+          's3.l1': 'KernelSU Manager APK और Root My Android APK इंस्टॉल करें।',
+          's3.l2': 'Root My Android ऐप खोलें।',
+          's3.l3': 'नीले बटन (Blue button) पर टैप करें।',
+          's3.l4': 'KernelSU Manager में Superuser टैब खोलें।',
+          's3.l5': 'MT Manager को रूट परमिशन प्रदान करें।',
+          's4.title': 'MT Manager टर्मिनल सेटअप',
+          's9.title': 'बूटलोडर अनलॉक और फ़ोन ON करें (Bugjaeger OTG / PC)',
+          's9.intro': 'अपना तरीका चुनें — दूसरे Android फ़ोन से Bugjaeger + OTG का उपयोग करें या Windows PC / लैपटॉप से Platform Tools का उपयोग करें। दोनों तरीकों में कनेक्ट करने से लेकर अनलॉक और फ़ोन वापस ON करने तक के पूरे चरण नीचे दिए गए हैं।',
+          's9.tabOtg': 'दूसरा फ़ोन (Bugjaeger + OTG)',
+          's9.tabPc': 'पीसी / लैपटॉप (USB)',
+          's9.otg1': '<strong>कनेक्ट करें और USB Debugging Allow करें:</strong> दूसरे Android फ़ोन में <strong>Bugjaeger</strong> ऐप इंस्टॉल करके खोलें। OTG केबल से अपना Realme P1 5G कनेक्ट करें। Realme स्क्रीन पर "Allow USB Debugging" पॉपअप आए तो <strong>Always allow</strong> टिक करके <strong>Allow</strong> टैप करें। Bugjaeger के टॉप बार में डिवाइस डिटेक्ट होने दें।',
+          's9.otg2': '<strong>फ़ोन को Fastboot मोड में ले जाएं:</strong> Bugjaeger में <strong>Commands (<code class="inline-code">&gt;_</code>)</strong> या <strong>Interactive Shell</strong> टैब खोलें और नीचे दिया गया कमांड चलाएं (या Commands टैब में <code class="inline-code">Reboot bootloader</code> विकल्प टैप करें):',
+          's9.otg2Note': 'Realme P1 5G रीस्टार्ट होकर <strong>Fastboot / Bootloader</strong> स्क्रीन पर आ जाएगा।',
+          's9.otg3': '<strong>Bugjaeger Fastboot टैब में डिवाइस वेरिफाई करें:</strong> अब Bugjaeger में <strong>Fastboot (बिजली आइकन)</strong> टैब पर जाएं। अगर दूसरे फ़ोन पर USB/OTG परमिशन पॉपअप दोबारा आए तो <strong>OK / Allow</strong> करें। नीचे दाईं ओर नीले <strong><code class="inline-code">&gt;_</code> (Fastboot Shell)</strong> बटन पर टैप करें और जांचें कि डिवाइस fastboot में डिटेक्ट हो रहा है:',
+          's9.otg3Note': 'आउटपुट में डिवाइस का सीरियल नंबर और आगे <code class="inline-code">fastboot</code> लिखा आना चाहिए।',
+          's9.otg4': '<strong>बूटलोडर अनलॉक कमांड चलाएं:</strong> इसी Fastboot Shell में अनलॉक कमांड चलाएं:',
+          's9.otg5': '<strong>Realme स्क्रीन पर अनलॉक कन्फर्म करें:</strong> कमांड चलते ही Realme P1 5G की स्क्रीन पर एक कन्फर्मेशन चेतावनी आएगी। स्क्रीन पर लिखे निर्देश ध्यान से पढ़ें और बताए गए <strong>Volume बटन</strong> (Volume Up या Volume Down, जो स्क्रीन पर लिखा हो) को दबाकर <strong>Unlock</strong> कन्फर्म करें। Bugjaeger में <code class="inline-code">OKAY</code> / <code class="inline-code">Finished</code> दिखाई देगा।',
+          's9.otg6Title': 'अनलॉक के बाद फ़ोन ON कैसे करें:',
+          's9.otg6a': 'कन्फर्म करते ही फ़ोन अक्सर खुद रीबूट होकर फैक्ट्री डेटा वाइप शुरू कर देता है।',
+          's9.otg6b': 'अगर फ़ोन Fastboot स्क्रीन पर ही रुका हुआ है, तो Bugjaeger Fastboot Shell में यह कमांड चलाएं:',
+          's9.otg6c': '(अगर OTG केबल डिस्कनेक्ट हो गई हो, तो फ़ोन का Power बटन 10 सेकंड तक दबाकर भी रीस्टार्ट कर सकते हैं।)',
+          's9.otg6d': 'फ़ोन ON होते समय <strong>"Orange State / Your device has been unlocked"</strong> चेतावनी आएगी — घबराएं नहीं, यह अनलॉक्ड बूटलोडर पर सामान्य है। 5 सेकंड में फ़ोन खुद आगे बूट हो जाएगा (या Power बटन एक बार दबाएं)।',
+          's9.otg6e': 'डेटा वाइप होने के कारण पहले बूट में <strong>3 से 5 मिनट</strong> लग सकते हैं; सेटअप स्क्रीन आने तक फ़ोन बंद न करें।',
+          's9.pc1': '<strong>Platform Tools और ड्राइवर सेटअप करें:</strong> पीसी में Android <strong>Platform Tools</strong> डाउनलोड करके एक्सट्रैक्ट करें और Realme / MediaTek USB ड्राइवर इंस्टॉल रखें। ओरिजिनल USB केबल से Realme P1 5G को पीसी से कनेक्ट करें, फ़ोन नोटिफिकेशन में <strong>File Transfer (MTP)</strong> चुनें, और "Allow USB Debugging" पॉपअप पर <strong>Allow</strong> टैप करें।',
+          's9.pc2': '<strong>टर्मिनल खोलें और ADB वेरिफाई करें:</strong> <code class="inline-code">platform-tools</code> फ़ोल्डर खोलें, एड्रेस बार में <code class="inline-code">cmd</code> लिखकर Enter दबाएं, और जांचें कि फ़ोन डिटेक्ट हो रहा है:',
+          's9.pc2Note': 'सीरियल नंबर के आगे <code class="inline-code">device</code> लिखा आना चाहिए। अगर <code class="inline-code">unauthorized</code> आए तो Realme स्क्रीन पर USB Debugging Allow करें।',
+          's9.pc3': '<strong>फ़ोन को Fastboot मोड में रीबूट करें:</strong>',
+          's9.pc3Note': 'फ़ोन रीबूट होकर Fastboot स्क्रीन पर चला जाएगा।',
+          's9.pc4': '<strong>Fastboot कनेक्शन वेरिफाई करें:</strong>',
+          's9.pc4Note': 'सीरियल नंबर + <code class="inline-code">fastboot</code> लिखा आना चाहिए। अगर लिस्ट खाली आए तो Windows Device Manager में Android/Fastboot ड्राइवर अपडेट करें।',
+          's9.pc5': '<strong>बूटलोडर अनलॉक कमांड चलाएं:</strong>',
+          's9.pc5Note': 'Realme P1 5G की स्क्रीन पर अनलॉक कन्फर्मेशन प्रॉम्प्ट आएगा। स्क्रीन पर लिखे निर्देश के अनुसार <strong>Volume बटन</strong> दबाकर <strong>Unlock</strong> कन्फर्म करें। पीसी CMD में <code class="inline-code">OKAY</code> / <code class="inline-code">Finished</code> दिखाई देगा।',
+          's9.pc6Title': 'अनलॉक के बाद फ़ोन ON कैसे करें:',
+          's9.pc6a': 'कन्फर्म करने के बाद अगर फ़ोन अपने आप रीबूट न हो और Fastboot स्क्रीन पर ही रुका रहे, तो पीसी टर्मिनल में यह कमांड चलाएं:',
+          's9.pc6b': 'फ़ोन रीस्टार्ट होते ही आप USB केबल सुरक्षित रूप से निकाल सकते हैं।',
+          's9.pc6c': 'बूट स्क्रीन पर <strong>"Orange State / Your device has been unlocked"</strong> संदेश आएगा — यह बिल्कुल सामान्य है। 5 सेकंड प्रतीक्षा करें (या Power बटन एक बार दबाएं) और फ़ोन बूट हो जाएगा।',
+          's9.pc6d': 'फैक्ट्री वाइप के बाद पहला बूट <strong>3 से 5 मिनट</strong> ले सकता है; वेलकम सेटअप स्क्रीन आने तक प्रतीक्षा करें।',
+          's10.title': 'अंतिम सत्यापन और पोस्ट-अनलॉक जांच',
+          's10.p1': 'बूटलोडर अनलॉक करने से पहले पुष्टि करें कि डिवाइस और फर्मवेयर संगत (compatible) हैं और सारा डेटा बैकअप किया जा चुका है।',
+          's10.p2': 'डिवाइस की स्क्रीन पर अनलॉक कन्फर्मेशन आने पर उसे ध्यान से रिव्यू करें। बूटलोडर अनलॉक होने पर फोन का डेटा वाइप हो सकता है।',
+          's10.checkLabel': 'पोस्ट-अनलॉक जांच',
+          's10.c1': 'फ़ोन सेटअप पूरा होने के बाद Settings &gt; Developer Options में जांचें: <strong>OEM Unlocking</strong> ग्रे-आउट (greyed-out) और "Bootloader is already unlocked" दिखना चाहिए।',
+          's10.c2': 'हर रीस्टार्ट पर दिखने वाली Orange State स्क्रीन सामान्य है और यह पुष्टि करती है कि बूटलोडर सफलतापूर्वक अनलॉक हो चुका है।',
+          'footer.deviceLabel': 'डिवाइस',
+          'footer.guideLabel': 'गाइड',
+          'footer.guideValue': 'बूटलोडर अनलॉक',
+          'footer.disclaimerLabel': 'अस्वीकरण',
+          'footer.disclaimerValue': 'इस गाइड का पालन अपने जोखिम पर करें।',
+        },
+      };
+
+      var currentLang = safeGet(STORAGE_KEYS.lang) || 'orig';
+      if (currentLang !== 'orig' && currentLang !== 'en' && currentLang !== 'hi') {
+        currentLang = 'orig';
+      }
+
+      var completedSteps = new Set(safeLoadList(STORAGE_KEYS.steps));
+      var checkedWarnings = new Set(safeLoadList(STORAGE_KEYS.warnings));
+      var activeTab = safeGet(STORAGE_KEYS.tab) === 'pc' ? 'pc' : 'otg';
+
+      function getDoneLabel(isDone) {
+        if (currentLang === 'hi') return isDone ? '[x] पूर्ण' : 'पूर्ण करें';
+        if (currentLang === 'en') return isDone ? '[x] Done' : 'Mark done';
+        return isDone ? '[x] Done' : 'Mark done';
+      }
+
+      function getCopyLabel(isCopied) {
+        if (currentLang === 'hi') return isCopied ? 'कॉपी हो गया' : 'कॉपी';
+        return isCopied ? 'Copied' : 'Copy';
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        safeSet(STORAGE_KEYS.lang, lang);
+
+        document.documentElement.lang = lang === 'hi' ? 'hi' : lang === 'en' ? 'en' : 'hi-Latn';
+        document.title = lang === 'hi' ? DICT.hi['meta.title'] : 'Realme P1 5G (RMX3870) – Bootloader Unlock Guide';
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (lang === 'orig') {
+            if (Object.prototype.hasOwnProperty.call(origSnapshot, key)) {
+              el.innerHTML = origSnapshot[key];
+            }
+          } else if (DICT[lang] && Object.prototype.hasOwnProperty.call(DICT[lang], key)) {
+            el.innerHTML = DICT[lang][key];
+          }
+        });
+
+        // Update language button visual states
+        document.querySelectorAll('.lang-btn').forEach(function (btn) {
+          var isSelected = btn.getAttribute('data-lang') === lang;
+          btn.setAttribute('aria-pressed', String(isSelected));
+          if (isSelected) {
+            btn.classList.add('bg-ink', 'text-alabaster');
+            btn.classList.remove('bg-pure', 'text-ink', 'hover:bg-stonebg');
+          } else {
+            btn.classList.remove('bg-ink', 'text-alabaster');
+            btn.classList.add('bg-pure', 'text-ink', 'hover:bg-stonebg');
+          }
+        });
+
+        // Sync step done button labels
+        syncStepUI();
+      }
+
+      function syncWarningUI() {
+        document.querySelectorAll('.warning-check').forEach(function (cb) {
+          var id = Number(cb.getAttribute('data-warn-id'));
+          var isChecked = checkedWarnings.has(id);
+          cb.checked = isChecked;
+          var labelSpan = cb.nextElementSibling;
+          if (labelSpan) {
+            labelSpan.classList.toggle('opacity-65', isChecked);
+          }
+        });
+
+        var countEl = document.getElementById('warning-count');
+        if (countEl) {
+          countEl.textContent = checkedWarnings.size + ' / 4';
+        }
+      }
+
+      function syncStepUI() {
+        document.querySelectorAll('[data-step-done]').forEach(function (btn) {
+          var id = Number(btn.getAttribute('data-step-done'));
+          var isDone = completedSteps.has(id);
+          btn.setAttribute('aria-pressed', String(isDone));
+          btn.classList.toggle('is-done', isDone);
+          btn.textContent = getDoneLabel(isDone);
+        });
+
+        document.querySelectorAll('[data-idx-check]').forEach(function (badge) {
+          var id = Number(badge.getAttribute('data-idx-check'));
+          badge.classList.toggle('hidden', !completedSteps.has(id));
+        });
+
+        var count = completedSteps.size;
+        var text = count + ' / 10';
+        var pText = document.getElementById('progress-text');
+        var rText = document.getElementById('rail-progress');
+        var pBar = document.getElementById('progress-bar');
+
+        if (pText) pText.textContent = text;
+        if (rText) rText.textContent = text;
+        if (pBar) pBar.style.width = Math.round((count / 10) * 100) + '%';
+      }
+
+      function applyConnectTab(tab) {
+        activeTab = tab === 'pc' ? 'pc' : 'otg';
+        safeSet(STORAGE_KEYS.tab, activeTab);
+
+        var otgBtn = document.getElementById('tab-otg');
+        var pcBtn = document.getElementById('tab-pc');
+        var otgPanel = document.getElementById('panel-otg');
+        var pcPanel = document.getElementById('panel-pc');
+
+        var isOtg = activeTab === 'otg';
+        if (otgPanel) otgPanel.classList.toggle('hidden', !isOtg);
+        if (pcPanel) pcPanel.classList.toggle('hidden', isOtg);
+
+        if (otgBtn) {
+          otgBtn.setAttribute('aria-selected', String(isOtg));
+          otgBtn.classList.toggle('bg-ink', isOtg);
+          otgBtn.classList.toggle('text-alabaster', isOtg);
+          otgBtn.classList.toggle('bg-pure', !isOtg);
+          otgBtn.classList.toggle('text-ink', !isOtg);
+        }
+
+        if (pcBtn) {
+          pcBtn.setAttribute('aria-selected', String(!isOtg));
+          pcBtn.classList.toggle('bg-ink', !isOtg);
+          pcBtn.classList.toggle('text-alabaster', !isOtg);
+          pcBtn.classList.toggle('bg-pure', isOtg);
+          pcBtn.classList.toggle('text-ink', isOtg);
+        }
+      }
+
+      function copyToClipboard(text, btnEl) {
+        function showCopied() {
+          if (!btnEl) return;
+          btnEl.textContent = getCopyLabel(true);
+          btnEl.classList.add('bg-ink', 'text-alabaster', 'border-ink');
+          clearTimeout(btnEl._timer);
+          btnEl._timer = setTimeout(function () {
+            btnEl.textContent = getCopyLabel(false);
+            btnEl.classList.remove('bg-ink', 'text-alabaster', 'border-ink');
+          }, 1600);
+        }
+
+        function fallbackCopy() {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (ok) showCopied();
+          } catch (e) {
+            // Silent fallback
+          }
+        }
+
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(text).then(showCopied).catch(fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+        } catch (e) {
+          fallbackCopy();
+        }
+      }
+
+      function initScrollSpy() {
+        if (typeof IntersectionObserver !== 'function') return;
+
+        var sectionIds = ['warning', 'step-1', 'step-2', 'step-3', 'step-4', 'step-5', 'step-6', 'step-7', 'step-8', 'step-9', 'step-10'];
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                var id = entry.target.id;
+                document.querySelectorAll('.rail-link').forEach(function (link) {
+                  var active = link.getAttribute('data-rail') === id;
+                  link.classList.toggle('is-active', active);
+                  link.classList.toggle('text-ink', active);
+                  link.classList.toggle('text-slate', !active);
+                });
+              }
+            });
+          },
+          { rootMargin: '-80px 0px -65% 0px', threshold: 0 }
+        );
+
+        sectionIds.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) observer.observe(el);
+        });
+      }
+
+      function init() {
+        // 1. Snapshot original static HTML for "Original" language switching
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (!Object.prototype.hasOwnProperty.call(origSnapshot, key)) {
+            origSnapshot[key] = el.innerHTML;
+          }
+        });
+
+        // 2. Bind language switcher buttons
+        document.querySelectorAll('.lang-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var lang = btn.getAttribute('data-lang');
+            if (lang) applyLanguage(lang);
+          });
+        });
+
+        // 3. Bind warning checkboxes
+        document.querySelectorAll('.warning-check').forEach(function (cb) {
+          cb.addEventListener('change', function () {
+            var id = Number(cb.getAttribute('data-warn-id'));
+            if (cb.checked) {
+              checkedWarnings.add(id);
+            } else {
+              checkedWarnings.delete(id);
+            }
+            safeSaveList(STORAGE_KEYS.warnings, Array.from(checkedWarnings));
+            syncWarningUI();
+          });
+        });
+
+        // 4. Bind step done buttons
+        document.querySelectorAll('[data-step-done]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = Number(btn.getAttribute('data-step-done'));
+            if (completedSteps.has(id)) {
+              completedSteps.delete(id);
+            } else {
+              completedSteps.add(id);
+            }
+            safeSaveList(STORAGE_KEYS.steps, Array.from(completedSteps));
+            syncStepUI();
+          });
+        });
+
+        // 5. Bind reset progress buttons
+        document.querySelectorAll('[data-reset-progress]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            completedSteps.clear();
+            checkedWarnings.clear();
+            safeSaveList(STORAGE_KEYS.steps, []);
+            safeSaveList(STORAGE_KEYS.warnings, []);
+            syncWarningUI();
+            syncStepUI();
+          });
+        });
+
+        // 6. Bind Step 9 OTG / PC tab switcher
+        document.querySelectorAll('[data-connect-tab]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            applyConnectTab(btn.getAttribute('data-connect-tab'));
+          });
+        });
+
+        // 7. Bind copy buttons
+        document.querySelectorAll('.copy-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var text = btn.getAttribute('data-copy');
+            if (text) copyToClipboard(text, btn);
+          });
+        });
+
+        // 8. Auto-close mobile Step Index accordion on link tap
+        document.querySelectorAll('.mobile-idx-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            var details = document.getElementById('mobile-index-details');
+            if (details) details.open = false;
+          });
+        });
+
+        // 9. Apply persisted states
+        syncWarningUI();
+        syncStepUI();
+        applyConnectTab(activeTab);
+        if (currentLang !== 'orig') {
+          applyLanguage(currentLang);
+        }
+        initScrollSpy();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
